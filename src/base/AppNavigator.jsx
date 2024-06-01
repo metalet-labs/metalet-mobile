@@ -84,7 +84,7 @@ export default AppNavigator;
 
 const StackNavigator = () => (
   <Stack.Navigator
-    initialRouteName="SplashPage"
+    initialRouteName="WebsPage"
     screenOptions={{ headerShown: false }}
   >
     <Stack.Screen name="ImportWalletPage" component={ImportWalletPage} />
@@ -137,7 +137,10 @@ const StackNavigator = () => (
     <Stack.Screen name="SendMvcFtPage" component={SendMvcFtPage} />
     <Stack.Screen name="SendSuccessPage" component={SendSuccessPage} />
     <Stack.Screen name="BRC20DetailPage" component={BRC20DetailPage} />
-    <Stack.Screen name="TransferBrc20FirstPage" component={TransferBrc20FirstPage} />
+    <Stack.Screen
+      name="TransferBrc20FirstPage"
+      component={TransferBrc20FirstPage}
+    />
     <Stack.Screen name="InscribeFirstPage" component={InscribeFirstPage} />
   </Stack.Navigator>
 );
@@ -161,9 +164,7 @@ const TabNavigator = () => (
               style={metaStyles.tabImage}
             />
           );
-        } 
-
-        else if (route.name === "WebsPage") {
+        } else if (route.name === "WebsPage") {
           icon = focused ? (
             <Image
               source={require("../../image/me_plaza_select_tab.png")}
@@ -175,19 +176,19 @@ const TabNavigator = () => (
               style={metaStyles.tabImage}
             />
           );
-        
-        // else if (route.name === "PlazaPage") {
-        //   icon = focused ? (
-        //     <Image
-        //       source={require("../../image/me_plaza_select_tab.png")}
-        //       style={metaStyles.tabImage}
-        //     />
-        //   ) : (
-        //     <Image
-        //       source={require("../../image/me_plaza_normal_tab.png")}
-        //       style={metaStyles.tabImage}
-        //     />
-        //   );
+
+          // else if (route.name === "PlazaPage") {
+          //   icon = focused ? (
+          //     <Image
+          //       source={require("../../image/me_plaza_select_tab.png")}
+          //       style={metaStyles.tabImage}
+          //     />
+          //   ) : (
+          //     <Image
+          //       source={require("../../image/me_plaza_normal_tab.png")}
+          //       style={metaStyles.tabImage}
+          //     />
+          //   );
         } else {
           icon = focused ? (
             <Image

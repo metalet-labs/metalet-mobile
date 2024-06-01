@@ -1,8 +1,11 @@
 import WebView from "react-native-webview";
 import { actionType } from "./actions/types";
 import { injectedJavaScript } from "./inject";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import actionDispatcher from "./actions/action-dispatcher";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { SvgUri } from "react-native-svg";
+// import MetaletIcon from "../assets/icons/metalet.svg";
 import {
   View,
   Text,
@@ -11,8 +14,10 @@ import {
   Button,
   Platform,
   Pressable,
-  SafeAreaView,
 } from "react-native";
+import useWalletManager from "@/hooks/useWalletManager";
+import { Chain } from "@metalet/utxo-wallet-service";
+import { getBtcUtxos } from "@/queries/utxos";
 
 interface Message {
   host: string;
@@ -28,6 +33,23 @@ export default function WebsPage() {
   const [host, setHost] = useState("");
   const [actionMsg, setActionMsg] = useState<Message>();
   const [modalVisible, setModalVisible] = useState(false);
+  const { walletManager, getCurrentChainWallet } = useWalletManager();
+
+  useEffect(() => {
+    if (walletManager) {
+      getCurrentChainWallet(Chain.BTC).then(async (btcWallet) => {
+        const utxos = await getBtcUtxos(btcWallet.getAddress());
+        console.log("utxos", utxos);
+        const data = btcWallet.send(
+          "mrzUoRzCwLCtmX3Uggm4td9V3qRazSpCiZ",
+          "0.0001",
+          10,
+          utxos
+        );
+        console.log(data);
+      });
+    }
+  }, [walletManager]);
 
   const webViewRef = useRef(null);
 
@@ -88,7 +110,15 @@ export default function WebsPage() {
   };
 
   return (
-    <SafeAreaView className="w-screen h-screen">
+    <SafeAreaView className="w-screen h-screen pb-12 relative">
+      <View>
+        <Image
+          source={require("../assets/icons/metalet.svg")}
+          style={{ width: 15, height: 15 }}
+        />
+        {/* <MetaletIcon /> */}
+        <Text>11111</Text>
+      </View>
       <Modal animationType="slide" visible={modalVisible}>
         <View className="w-screen h-screen flex flex-col items-center px-4">
           <Text className="text-blue-primary text-2xl tracking-wide py-6">
@@ -139,6 +169,7 @@ export default function WebsPage() {
         </View>
       ) : (
         <WebView
+          className="mt-6"
           ref={webViewRef}
           useWebKit={true}
           onError={onError}
@@ -146,7 +177,9 @@ export default function WebsPage() {
           javaScriptEnabled={true}
           injectedJavaScript={injectedJavaScript}
           javaScriptCanOpenWindowsAutomatically={true}
-          source={{ uri: "https://metalet-tester.vercel.app/" }}
+          // source={{ uri: "https://metalet-tester.vercel.app/" }}
+          source={{ uri: "https://mvcswap.com/#/" }}
+          // source={{ uri: "https://testnet.orders.exchange/swap" }}
           onMessage={(e) => {
             handlerMessage(JSON.parse(e.nativeEvent.data));
           }}
