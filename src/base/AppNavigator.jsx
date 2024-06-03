@@ -39,6 +39,7 @@ import ReceivePage from "../page/receive/ReceivePage";
 import WebPage from "../webs/WebPage";
 import WebPageTest from "../webs/WebPageTest";
 import WebsPage from "../webs/WebsPage";
+import DiscoverPage from "@/webs/DiscoverPage";
 import AssetsMvcDetailPage from "../page/home/AssetsMvcDetailPage";
 import AssetsBtcDetailPage from "../page/home/AssetsBtcDetailPage";
 import SendSelectAssertPage from "../page/home/SendSelectAssertPage";
@@ -84,7 +85,7 @@ export default AppNavigator;
 
 const StackNavigator = () => (
   <Stack.Navigator
-    initialRouteName="SplashPage"
+    initialRouteName="DiscoverPage"
     screenOptions={{ headerShown: false }}
   >
     <Stack.Screen name="ImportWalletPage" component={ImportWalletPage} />
@@ -114,6 +115,7 @@ const StackNavigator = () => (
     <Stack.Screen name="WebPage" component={WebPage} />
     <Stack.Screen name="WebPageTest" component={WebPageTest} />
     <Stack.Screen name="WebsPage" component={WebsPage} />
+    <Stack.Screen name="DiscoverPage" component={DiscoverPage} />
     <Stack.Screen name="AssetsMvcDetailPage" component={AssetsMvcDetailPage} />
     <Stack.Screen name="AssetsBtcDetailPage" component={AssetsBtcDetailPage} />
     <Stack.Screen
@@ -137,7 +139,10 @@ const StackNavigator = () => (
     <Stack.Screen name="SendMvcFtPage" component={SendMvcFtPage} />
     <Stack.Screen name="SendSuccessPage" component={SendSuccessPage} />
     <Stack.Screen name="BRC20DetailPage" component={BRC20DetailPage} />
-    <Stack.Screen name="TransferBrc20FirstPage" component={TransferBrc20FirstPage} />
+    <Stack.Screen
+      name="TransferBrc20FirstPage"
+      component={TransferBrc20FirstPage}
+    />
     <Stack.Screen name="InscribeFirstPage" component={InscribeFirstPage} />
   </Stack.Navigator>
 );
@@ -161,9 +166,7 @@ const TabNavigator = () => (
               style={metaStyles.tabImage}
             />
           );
-        } 
-
-        else if (route.name === "WebsPage") {
+        } else if (route.name === "WebsPage") {
           icon = focused ? (
             <Image
               source={require("../../image/me_plaza_select_tab.png")}
@@ -175,19 +178,19 @@ const TabNavigator = () => (
               style={metaStyles.tabImage}
             />
           );
-        
-        // else if (route.name === "PlazaPage") {
-        //   icon = focused ? (
-        //     <Image
-        //       source={require("../../image/me_plaza_select_tab.png")}
-        //       style={metaStyles.tabImage}
-        //     />
-        //   ) : (
-        //     <Image
-        //       source={require("../../image/me_plaza_normal_tab.png")}
-        //       style={metaStyles.tabImage}
-        //     />
-        //   );
+
+          // else if (route.name === "PlazaPage") {
+          //   icon = focused ? (
+          //     <Image
+          //       source={require("../../image/me_plaza_select_tab.png")}
+          //       style={metaStyles.tabImage}
+          //     />
+          //   ) : (
+          //     <Image
+          //       source={require("../../image/me_plaza_normal_tab.png")}
+          //       style={metaStyles.tabImage}
+          //     />
+          //   );
         } else {
           icon = focused ? (
             <Image
