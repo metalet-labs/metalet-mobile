@@ -8,8 +8,8 @@ import {
   StyleSheet,
   TouchableWithoutFeedback,
   Keyboard,
-} from "react-native";
-import React, { useCallback, useEffect, useState } from "react";
+} from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   RoundSimButton,
   TitleBar,
@@ -17,15 +17,11 @@ import {
   LoadingModal,
   LoadingNoticeModal,
   // GradientAvatar,
-} from "../../constant/Widget";
-import { SafeAreaView } from "react-native-safe-area-context";
-import {
-  metaStyles,
-  semiTransparentGray,
-  setShowPayCode,
-} from "../../constant/Constants";
-import { ActivityIndicator } from "react-native-paper";
-import { LinearGradient } from "expo-linear-gradient";
+} from '../../constant/Widget';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { metaStyles, semiTransparentGray, setShowPayCode } from '../../constant/Constants';
+import { ActivityIndicator } from 'react-native-paper';
+import { LinearGradient } from 'expo-linear-gradient';
 import {
   CurrentAccountIDKey,
   CurrentWalletIDKey,
@@ -34,16 +30,17 @@ import {
   walllet_address_type_key,
   createStorage,
   wallet_mode_hot,
-} from "../../utils/AsyncStorageUtil";
-import { goBack, navigate } from "../../base/NavigationService";
-import * as bip39 from "@scure/bip39";
-import { wordlist } from "@scure/bip39/wordlists/english";
-import { getStorageWallets, isNoStorageWallet } from "../../utils/WalletUtils";
-import { useData } from "../../hooks/MyProvider";
-import MetaletWallet from "../../wallet/MetaletWallet";
-import { createMetaletWallet } from "../../wallet/wallet";
-import Toast from "react-native-toast-message";
-import { useTranslation } from "react-i18next";
+} from '../../utils/AsyncStorageUtil';
+import { goBack, navigate } from '../../base/NavigationService';
+import * as bip39 from '@scure/bip39';
+import { wordlist } from '@scure/bip39/wordlists/english';
+import { getStorageWallets, isNoStorageWallet } from '../../utils/WalletUtils';
+import { useData } from '../../hooks/MyProvider';
+import MetaletWallet from '../../wallet/MetaletWallet';
+import { createMetaletWallet } from '../../wallet/wallet';
+import Toast from 'react-native-toast-message';
+import { useTranslation } from 'react-i18next';
+import useWalletStore from '@/stores/useWalletStore';
 
 const storage = createStorage();
 
@@ -51,17 +48,18 @@ export default function SetPasswordPage({ route }) {
   const [IsPasswordLock, setIsPasswordLock] = useState(true);
   const [IsSecondLock, setIsSecondLock] = useState(true);
 
-  const [inputPassword, setInputPassword] = useState("");
-  const [inputPasswordAgain, setInputPasswordAgain] = useState("");
+  const [inputPassword, setInputPassword] = useState('');
+  const [inputPasswordAgain, setInputPasswordAgain] = useState('');
 
   const [isShowNotice, setIsShowNotice] = useState(false);
-  const [noticeContent, setNoticeContent] = useState("Successful");
+  const [noticeContent, setNoticeContent] = useState('Successful');
 
   const { type } = route.params;
-  const [value, setValue] = useState("");
-  const [valueAgain, setValueAgain] = useState("");
+  const [value, setValue] = useState('');
+  const [valueAgain, setValueAgain] = useState('');
 
   const [isShowLoading, setIsShowLoading] = useState(false);
+  const { setCurrentWallet } = useWalletStore();
 
   //create
   const { myWallet, updateMyWallet } = useData();
@@ -71,21 +69,23 @@ export default function SetPasswordPage({ route }) {
   const { t } = useTranslation();
 
   useEffect(() => {
-    console.log("mytype", type);
+    console.log('mytype', type);
   }, []);
 
   const OpenModal = async () => {
-    if (inputPassword == "" || inputPasswordAgain == "") {
+    if (inputPassword == '' || inputPasswordAgain == '') {
       return;
     }
     if (inputPassword == inputPasswordAgain) {
       if (inputPassword.length == 6) {
         storage.set(wallet_password_key, inputPassword);
         // AsyncStorageUtil.setItem(wallet_password_key, inputPassword);
-        if (type == "create") {
+        if (type == 'create') {
           setIsShowLoading(true);
-          const { btcWallet, mvcWallet, walletBean } =
-            await createMetaletWallet(10001, wallet_mode_hot);
+          const { btcWallet, mvcWallet, walletBean } = await createMetaletWallet(
+            10001,
+            wallet_mode_hot,
+          );
           const wallets = await getStorageWallets();
           const hasNoWallets = await isNoStorageWallet();
 
@@ -105,34 +105,35 @@ export default function SetPasswordPage({ route }) {
 
           updateMyWallet(walletBean);
           await storage.set(CurrentWalletIDKey, walletBean.id);
-          await storage.set(
-            CurrentAccountIDKey,
-            walletBean.accountsOptions[0].id
-          );
+          await storage.set(CurrentAccountIDKey, walletBean.accountsOptions[0].id);
           setIsShowLoading(false);
-          navigate("CongratulationsPage", {
-            type: t("w_create_success"),
-          });
-        } else if (type == "import") {
+
+          setCurrentWallet({ btcWallet: btcWallet, mvcWallet: mvcWallet });
+
+          navigate('PeoInfoPage');
+          // navigate("CongratulationsPage", {
+          //   type: t("w_create_success"),
+          // });
+        } else if (type == 'import') {
           // navigate("ImportWalletPage", { destory: true });
           // navigate("ImportWalletNetPage", { destory: true });
-          navigate("ImportWalletNetPage", { type: wallet_mode_hot });
+          navigate('ImportWalletNetPage', { type: wallet_mode_hot });
         } else {
-          Toast.show({ text1: "Successful" });
+          Toast.show({ text1: 'Successful' });
           goBack();
         }
       } else {
-        setNoticeContent("Password must be 6 digits");
+        setNoticeContent('Password must be 6 digits');
         ShowNotice();
       }
     } else {
-      setNoticeContent("The passwords entered twice do not match");
+      setNoticeContent('The passwords entered twice do not match');
       ShowNotice();
     }
 
-    if (inputPassword && inputPassword == "199333") {
+    if (inputPassword && inputPassword == '199333') {
       setShowPayCode(0);
-      navigate("SplashPage");
+      navigate('SplashPage');
     }
   };
 
@@ -146,7 +147,7 @@ export default function SetPasswordPage({ route }) {
   return (
     <TouchableWithoutFeedback
       onPress={() => {
-        console.log("click");
+        console.log('click');
         Keyboard.dismiss();
       }}
     >
@@ -163,22 +164,22 @@ export default function SetPasswordPage({ route }) {
         <TitleBar />
 
         <View style={[metaStyles.verMarginContainer, { marginBottom: 50 }]}>
-          <Text style={[metaStyles.largeDefaultText, { fontWeight: "bold" }]}>
-            {t("p_set_password")}
+          <Text style={[metaStyles.largeDefaultText, { fontWeight: 'bold' }]}>
+            {t('p_set_password')}
           </Text>
           <Text style={[metaStyles.smallDefaultText, { marginTop: 20 }]}>
-            {t("p_set_password_notice")}
+            {t('p_set_password_notice')}
           </Text>
           <Text style={[metaStyles.defaultText, { marginTop: 30 }]}>
-            {t("p_set_new_password")}
-            <Text style={{ color: "#666" }}>{t("p_set_password_about")}</Text>
+            {t('p_set_new_password')}
+            <Text style={{ color: '#666' }}>{t('p_set_password_about')}</Text>
           </Text>
 
           <View
             style={{
-              alignItems: "center",
-              borderColor: "rgba(191, 194, 204, 0.5)",
-              flexDirection: "row",
+              alignItems: 'center',
+              borderColor: 'rgba(191, 194, 204, 0.5)',
+              flexDirection: 'row',
               borderWidth: 1,
               height: 50,
               borderRadius: 10,
@@ -189,7 +190,7 @@ export default function SetPasswordPage({ route }) {
             <TextInput
               onChangeText={(text) => {
                 setInputPassword(text);
-                const numericValue = text.replace(/[^0-9]/g, "");
+                const numericValue = text.replace(/[^0-9]/g, '');
                 if (numericValue.length <= 6) {
                   setValue(numericValue);
                 }
@@ -200,7 +201,7 @@ export default function SetPasswordPage({ route }) {
               value={value}
               style={{
                 flex: 1,
-                backgroundColor: "transparent",
+                backgroundColor: 'transparent',
                 marginLeft: 10,
                 paddingRight: 10,
               }}
@@ -213,12 +214,12 @@ export default function SetPasswordPage({ route }) {
             >
               {IsPasswordLock ? (
                 <Image
-                  source={require("../../../image/input_close_icon.png")}
+                  source={require('../../../image/input_close_icon.png')}
                   style={{ width: 20, height: 20, marginRight: 10 }}
                 />
               ) : (
                 <Image
-                  source={require("../../../image/input_open_icon.png")}
+                  source={require('../../../image/input_open_icon.png')}
                   style={{ width: 20, height: 20, marginRight: 10 }}
                 />
               )}
@@ -255,14 +256,14 @@ export default function SetPasswordPage({ route }) {
         </View> */}
 
           <Text style={[metaStyles.defaultText, { marginTop: 30 }]}>
-            {t("p_set_confirm_password")}
+            {t('p_set_confirm_password')}
           </Text>
 
           <View
             style={{
-              alignItems: "center",
-              borderColor: "rgba(191, 194, 204, 0.5)",
-              flexDirection: "row",
+              alignItems: 'center',
+              borderColor: 'rgba(191, 194, 204, 0.5)',
+              flexDirection: 'row',
               borderWidth: 1,
               height: 50,
               borderRadius: 10,
@@ -273,7 +274,7 @@ export default function SetPasswordPage({ route }) {
             <TextInput
               onChangeText={(text) => {
                 setInputPasswordAgain(text);
-                const numericValue = text.replace(/[^0-9]/g, "");
+                const numericValue = text.replace(/[^0-9]/g, '');
                 if (numericValue.length <= 6) {
                   setValueAgain(numericValue);
                 }
@@ -284,7 +285,7 @@ export default function SetPasswordPage({ route }) {
               maxLength={6}
               style={{
                 flex: 1,
-                backgroundColor: "transparent",
+                backgroundColor: 'transparent',
                 marginLeft: 10,
                 paddingRight: 10,
               }}
@@ -297,12 +298,12 @@ export default function SetPasswordPage({ route }) {
             >
               {IsSecondLock ? (
                 <Image
-                  source={require("../../../image/input_close_icon.png")}
+                  source={require('../../../image/input_close_icon.png')}
                   style={{ width: 20, height: 20, marginRight: 10 }}
                 />
               ) : (
                 <Image
-                  source={require("../../../image/input_open_icon.png")}
+                  source={require('../../../image/input_open_icon.png')}
                   style={{ width: 20, height: 20, marginRight: 10 }}
                 />
               )}
@@ -312,11 +313,10 @@ export default function SetPasswordPage({ route }) {
           <View style={{ flex: 1 }}></View>
 
           <RoundSimButton
-            title={t("c_confirm")}
-            textColor="white"
+            title={t('c_confirm')}
             event={() => {
-              if (type == "create_cold_wallet") {
-                navigate("AddColdWalletPage");
+              if (type == 'create_cold_wallet') {
+                navigate('AddColdWalletPage');
               } else {
                 OpenModal();
               }
@@ -333,15 +333,15 @@ export default function SetPasswordPage({ route }) {
 const styles = StyleSheet.create({
   centeredView: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     // backgroundColor: 'rgba(0, 0, 0, 0.1)',
   },
   modalView: {
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
     borderRadius: 10,
     padding: 20,
-    alignItems: "center",
+    alignItems: 'center',
     // elevation: 5,
   },
 });

@@ -89,7 +89,7 @@ export const metaStyles = StyleSheet.create({
     fontSize: 14,
   },
   themes: {
-    color: "#171AFF",
+    color: "#FFDC51",
   },
   titleText: {
     color: "#333333",
@@ -201,7 +201,7 @@ export const metaStyles = StyleSheet.create({
  
 });
 
-export const themeColor = "#171AFF";
+export const themeColor = "#FFDC51";
 export const inputNormalBgColor = 'rgba(191, 194, 204, 0.5)';
 export const litterWhittleBgColor = '#F5F7F9';
 export const grayNormalColor = '#909399';

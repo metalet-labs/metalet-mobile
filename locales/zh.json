@@ -1,13 +1,13 @@
 {
   "welcome": "欢迎",
   "change_language": "切换语言",
-  "w_welcome_title": "欢迎使用 Metalet 钱包",
-  "w_welcome_notice": "使用Metalet即表示您同意并接受我们的:",
-  "w_metalet": "Metalet的",
+  "w_welcome_title": "欢迎使用 IDChat",
+  "w_welcome_notice": "使用IDChat即表示您同意并接受我们的:",
+  "w_metalet": "IDChat的",
   "w_create_success": "创建成功",
   "w_import_success": "导入成功",
   "w_start_metalet": "进入钱包",
-  "w_success_notice": "Metalet 当前支持比特币网络和 MicrovisionChain（比特币侧链）。",
+  "w_success_notice": "IDChat 当前支持比特币网络和 MicrovisionChain（比特币侧链）。",
   "w_please_select_network": "请选择一个网络",
 
   "goodbye": "再见",
@@ -46,11 +46,10 @@
   "s_cold_observer_wallet_mode": "观察者钱包模式",
   "s_small_payment_auto_approve": "小额免确认支付",
   "s_small_pay_notice": "启用后，授权Web3应用程序可以自动提交Gas费用低于指定金额（默认为10,000 Sats）的交易，无需您的确认。此功能可增强您使用可信Web3应用程序的体验。",
-  "s_small_enabled":"启用",
-  "s_small_allow":"允许批准的应用",
-  "s_small_allow_max":"允许最大自动审批金额",
-  "s_small_allow_apps":"批准程序",
-
+  "s_small_enabled": "启用",
+  "s_small_allow": "允许批准的应用",
+  "s_small_allow_max": "允许最大自动审批金额",
+  "s_small_allow_apps": "批准程序",
 
   "c_select_asset": "选择资产",
   "c_receive_address": "接收地址",
@@ -92,6 +91,8 @@
   "b_preview": "预览",
   "b_need_amount": "所需费用",
   "b_network_fee": "网络费用",
+  "b_btc_notice": "每一个PIN、MRC20和BRC20在BTC上都需占用546聪。为了这些资产的安全和不被花掉，Metalet 钱包会将这些聪标记为不可用，在Metalet钱包里暂时不能正常使用这些被占用的聪",
+  "b_detail": "提示",
 
   "m_edit_name": "编辑名称",
   "m_wallet_name": "钱包名称",
@@ -117,5 +118,18 @@
   "p_set_confirm_password": "再次确认",
   "n_web_response_notice": "您即将访问第三方网站，请确保该链接安全且可靠，避免造成资产损失。同时，你接受你对第三方网站的任何使用将受限于第三方网站的条款并受其约束。你同意对于你使用第三方网让所导致的任何损失、损害及任何其他后果，Metalet 钱包及关联方不承担任何 责任。",
   "n_web_response_title": "跳转提示",
-  "n_web_response_confirm": "下次打开第三方网站无需提示"
+  "n_web_response_confirm": "下次打开第三方网站无需提示",
+
+  "chat_name_idchat": "IDChat",
+  "chat_settings_my_wallet": "我的钱包",
+  "chat_settings_edit_profile": "个人信息",
+  "chat_settings_settings": "设置",
+  "chat_settings_logout": "退出登录",
+  "chat_peo_profile_title": "设置你的个人资料",
+  "chat_peo_profile_notice": "让您的帐户脱颖而出-添加唯一的头像和显示名称！",
+  "chat_peo_basic_info": "基本信息",
+  "chat_peo_name": "名字",
+  "chat_peo_profile_optional": "概要(可选)",
+  "chat_logout_notice": "确定要退出登录吗？",
+  "chat_logout_title": "退出登录"
 }

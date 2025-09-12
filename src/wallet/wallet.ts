@@ -26,6 +26,7 @@ import { getRandomColorList } from "../utils/MetaFunUiils";
 import { getBtcUtxos } from "@/queries/utxos";
 import { addSafeUtxo } from "@/lib/utxo";
 import { BtcHotWallet } from "@metalet/utxo-wallet-sdk";
+import useWalletStore from "@/stores/useWalletStore";
 
 // READY
 export const btc_network = "mainnet";
@@ -276,3 +277,7 @@ export async function sendHotBtcTest(){
   console.log(hotWallet.getAddress());
   
 }
+
+
+
+

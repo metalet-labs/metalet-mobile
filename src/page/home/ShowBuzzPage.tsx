@@ -15,24 +15,20 @@ import {
   Modal,
   Touchable,
   Pressable,
-} from "react-native";
-import React, { useEffect, useRef, useState } from "react";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { LoadingModal, TitleBar, ToastView } from "@/constant/Widget";
-import {
-  inputNormalBgColor,
-  metaStyles,
-  themeColor,
-} from "@/constant/Constants";
-import Constants from "expo-constants";
-import { getWalletNetwork, openBrowser } from "@/utils/WalletUtils";
-import { useTranslation } from "react-i18next";
-import { getCurrentBtcWallet, getCurrentMvcWallet } from "@/wallet/wallet";
-import { getCurrentWallet } from "@/lib/wallet";
-import { Chain } from "@metalet/utxo-wallet-sdk";
-import * as FileSystem from "expo-file-system";
-import { LinearGradient } from "expo-linear-gradient";
-import { ActionType } from "@/webs/actions/types";
+} from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { LoadingModal, TitleBar, ToastView } from '@/constant/Widget';
+import { inputNormalBgColor, metaStyles, themeColor } from '@/constant/Constants';
+import Constants from 'expo-constants';
+import { getWalletNetwork, openBrowser } from '@/utils/WalletUtils';
+import { useTranslation } from 'react-i18next';
+import { getCurrentBtcWallet, getCurrentMvcWallet } from '@/wallet/wallet';
+import { getCurrentWallet } from '@/lib/wallet';
+import { Chain } from '@metalet/utxo-wallet-sdk';
+import * as FileSystem from 'expo-file-system';
+import { LinearGradient } from 'expo-linear-gradient';
+import { ActionType } from '@/webs/actions/types';
 
 // import {
 //   btcConnect,
@@ -44,32 +40,25 @@ import { ActionType } from "@/webs/actions/types";
 // } from "@metaid/metaid";
 
 // import { type BtcNetwork } from "@metaid/metaid/dist/service/btc";
-import { getNetwork } from "@/lib/network";
+import { getNetwork } from '@/lib/network';
 // import { createBuzz } from "@feiyangl1020/metaid-create-buzz";
-import * as ImagePicker from "expo-image-picker";
+import * as ImagePicker from 'expo-image-picker';
 
 // import {
 //   launchImageLibrary,
 //   MediaType,
 // } from "react-native-image-picker";
 // import ImagePicker from 'react-native-image-crop-picker';
-import { launchImageLibrary } from "react-native-image-picker";
-import { MvcTransaction } from "@metaid/metaid";
-import {
-  AttachmentItem,
-  BuzzOptions,
-  MetaIdConsumer,
-} from "@/webs/actions/lib/metaid.consumer";
-import MaskedView from "@react-native-masked-view/masked-view";
-import { createElement, ComponentType } from "react";
-import CheckBadgeIcon from "@/components/icons/CheckBadgeIcon";
-import actionDispatcher from "@/webs/actions/action-dispatcher";
-import { navigate } from "@/base/NavigationService";
-import { isEmpty } from "meta-contract/dist/scryptlib";
-import {
-  dealBtcInscribe,
-  InscribeTxIdResult,
-} from "@/webs/actions/lib/authorize/btc/inscribeBuzz";
+import { launchImageLibrary } from 'react-native-image-picker';
+import { MvcTransaction } from '@metaid/metaid';
+import { AttachmentItem, BuzzOptions, MetaIdConsumer } from '@/webs/actions/lib/metaid.consumer';
+import MaskedView from '@react-native-masked-view/masked-view';
+import { createElement, ComponentType } from 'react';
+import CheckBadgeIcon from '@/components/icons/CheckBadgeIcon';
+import actionDispatcher from '@/webs/actions/action-dispatcher';
+import { navigate } from '@/base/NavigationService';
+import { isEmpty } from 'meta-contract/dist/scryptlib';
+import { dealBtcInscribe, InscribeTxIdResult } from '@/webs/actions/lib/authorize/btc/inscribeBuzz';
 
 export default function ShowBuzzPage() {
   const versionCode = Constants.expoConfig?.android.versionCode;
@@ -78,20 +67,20 @@ export default function ShowBuzzPage() {
   const { t } = useTranslation();
   const [selectedImage, setSelectedImage] = useState(null);
   const [hasPermission, setHasPermission] = useState(null);
-  const [isBitcoinNet, setBitcoinNet] = useState(true);
+  const [isBitcoinNet, setBitcoinNet] = useState(false);
   const [isShowLoading, setIsShowLoading] = useState(false);
   const webViewRef = useRef(null);
 
   const [images, setImages] = useState([]); // 存储图片 URI 的数组
   // 根据屏幕宽度计算每个图片容器的宽高，使得每行显示 3 张图片
-  const { width } = Dimensions.get("window");
+  const { width } = Dimensions.get('window');
   const imageSize = width / 3 - 20; // 40 为左右边距及间距总和，可根据需要调整
 
   const [isShowSuccess, setShowSuccess] = useState(false);
 
   //btc buzz
   const [modalVisible, setModalVisible] = useState(false);
-  const [actionName, setActionName] = useState("Inscribe");
+  const [actionName, setActionName] = useState('Inscribe');
   const [descriptions, setDescriptions] = useState([]);
   const [needEstimated, setNeedEstimated] = useState(false);
   const [isFocusEdit, setIsFocusEdit] = useState(false);
@@ -112,29 +101,29 @@ export default function ShowBuzzPage() {
 
   function getFileType(filePath: string): string {
     // const ext = path.extname(filePath).toLowerCase();
-    console.log("filePath ", filePath);
-    const ext = filePath.substring(filePath.lastIndexOf(".")).toLowerCase();
+    console.log('filePath ', filePath);
+    const ext = filePath.substring(filePath.lastIndexOf('.')).toLowerCase();
     const mimeTypes = {
-      ".jpg": "image/jpeg",
-      ".jpeg": "image/jpeg",
-      ".png": "image/png",
-      ".gif": "image/gif",
-      ".webp": "image/webp",
-      ".bmp": "image/bmp",
-      ".svg": "image/svg+xml",
+      '.jpg': 'image/jpeg',
+      '.jpeg': 'image/jpeg',
+      '.png': 'image/png',
+      '.gif': 'image/gif',
+      '.webp': 'image/webp',
+      '.bmp': 'image/bmp',
+      '.svg': 'image/svg+xml',
     };
 
-    return mimeTypes[ext] || "application/octet-stream";
+    return mimeTypes[ext] || 'application/octet-stream';
   }
 
   async function initShowBuzz() {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    setHasPermission(status === "granted");
+    setHasPermission(status === 'granted');
     // setLoading(false);
-    if (status !== "granted") {
+    if (status !== 'granted') {
       Alert.alert(
-        "Lack of authority",
-        "You need access to albums to select pictures, turn this on in Settings."
+        'Lack of authority',
+        'You need access to albums to select pictures, turn this on in Settings.',
       );
     }
 
@@ -183,12 +172,12 @@ export default function ShowBuzzPage() {
 
     // console.log("btcConnector ", mvcConnector.address);
 
-    const body = { content: "下午好" };
+    const body = { content: '下午好' };
     const metaidData = {
-      operation: "create",
+      operation: 'create',
       body: JSON.stringify(body),
-      path: "/protocols/simplebuzz",
-      contentType: "text/plain",
+      path: '/protocols/simplebuzz',
+      contentType: 'text/plain',
     };
     // const metaidData ={
     //   body: JSON.stringify({
@@ -234,7 +223,7 @@ export default function ShowBuzzPage() {
   // 读取文件为 base64，然后转为 hex
   async function getImageAsBase64(uri: string): Promise<string> {
     // 使用 FileSystem 读取文件为 base64
-    console.log("uri ", uri);
+    console.log('uri ', uri);
     const base64Data = await FileSystem.readAsStringAsync(uri, {
       encoding: FileSystem.EncodingType.Base64,
     });
@@ -248,21 +237,21 @@ export default function ShowBuzzPage() {
   // 读取文件为 base64，然后转为 hex
   async function getImageAsHex(uri: string): Promise<string> {
     // 使用 FileSystem 读取文件为 base64
-    console.log("uri ", uri);
+    console.log('uri ', uri);
     const base64Data = await FileSystem.readAsStringAsync(uri, {
       encoding: FileSystem.EncodingType.Base64,
     });
     // 转为 hex 编码
-    const hexData = Buffer.from(base64Data, "base64").toString("hex");
+    const hexData = Buffer.from(base64Data, 'base64').toString('hex');
     // console.log("hexData ", hexData);
     return hexData;
   }
   const pickImage = async () => {
-    console.log("进入");
+    console.log('进入');
     if (!hasPermission) {
       Alert.alert(
-        "Insufficient permissions",
-        "Unable to access the album. Please enable permissions first"
+        'Insufficient permissions',
+        'Unable to access the album. Please enable permissions first',
       );
       return;
     }
@@ -271,7 +260,7 @@ export default function ShowBuzzPage() {
       // Alert.alert("Tip", "You can only select up to 9 images");
       return;
     }
-    console.log("hasPermission ", hasPermission);
+    console.log('hasPermission ', hasPermission);
     // const options = {
     //   mediaType: 'photo' as 'photo',
     //   restrictMimeTypes: ['image/jpeg', 'image/png'],
@@ -339,25 +328,22 @@ export default function ShowBuzzPage() {
         // mediaTypes: ImagePicker.MediaTypeOptions.Images,
         allowsEditing: false,
         aspect: [4, 3],
-        quality: 3,
+        quality: 1,
       });
       console.log(result);
 
       if (!result.canceled) {
         setSelectedImage(result.assets[0].uri);
-        setImages((prevImages) => [
-          ...prevImages,
-          ...result.assets.map((asset) => asset.uri),
-        ]);
+        setImages((prevImages) => [...prevImages, ...result.assets.map((asset) => asset.uri)]);
 
         // setImages((prevImages) => [
         //   ...prevImages,
         //   ...result.assets, // 👈 保存完整对象，而不是 asset.uri
         // ]);
-        console.log("images ", images[0]);
+        console.log('images ', images[0]);
       }
     } catch (error) {
-      console.log("error ", error);
+      console.log('error ', error);
     }
   };
 
@@ -374,9 +360,9 @@ export default function ShowBuzzPage() {
       marginTop: 20,
     },
     imageGrid: {
-      flexDirection: "row",
-      flexWrap: "wrap",
-      justifyContent: "space-between",
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'space-between',
       marginTop: 10,
     },
     imageWrapper: {
@@ -385,8 +371,8 @@ export default function ShowBuzzPage() {
       marginBottom: 10,
     },
     image: {
-      width: "100%",
-      height: "100%",
+      width: '100%',
+      height: '100%',
       borderRadius: 10,
     },
     // scrollContainer: {
@@ -397,13 +383,13 @@ export default function ShowBuzzPage() {
       flexGrow: 1,
     },
     imageContainer: {
-      flexDirection: "row",
-      flexWrap: "wrap",
+      flexDirection: 'row',
+      flexWrap: 'wrap',
       marginTop: 16,
       maxHeight: 600, // 固定高度，根据需要调整
     },
     deleteButton: {
-      position: "absolute",
+      position: 'absolute',
       top: 5,
       right: 5,
       // backgroundColor: "rgba(0,0,0,0.5)",
@@ -413,7 +399,7 @@ export default function ShowBuzzPage() {
     deleteIcon: {
       width: 16,
       height: 16,
-      tintColor: "white",
+      tintColor: 'white',
     },
   });
 
@@ -427,10 +413,10 @@ export default function ShowBuzzPage() {
     if (isBitcoinNet) {
       const nowBtcWallet = getCurrentWallet(Chain.BTC);
       let netWork = await getWalletNetwork();
-      console.log("netWork ", netWork);
+      console.log('netWork ', netWork);
       const finalBody: any = {
-        content: "测试数据555",
-        contentType: "text/plain",
+        content: '测试数据555',
+        contentType: 'text/plain',
       };
       if (images.length > 0) {
         const uri = images[0];
@@ -442,23 +428,23 @@ export default function ShowBuzzPage() {
             revealOutValue: 546,
             metaidDataList: [
               {
-                operation: "create",
+                operation: 'create',
                 revealAddr: nowBtcWallet.getAddress(),
                 body: hex,
                 path: `/file`,
                 contentType: `${fileType};binary`,
-                flag: "metaid",
-                version: "1.0.0",
-                encoding: "base64",
+                flag: 'metaid',
+                version: '1.0.0',
+                encoding: 'base64',
               },
             ],
             changeAddress: nowBtcWallet.getAddress(),
             service: {
               address:
-                netWork == "mainnet"
-                  ? "bc1p20k3x2c4mglfxr5wa5sgtgechwstpld80kru2cg4gmm4urvuaqqsvapxu0"
-                  : "tb1p20k3x2c4mglfxr5wa5sgtgechwstpld80kru2cg4gmm4urvuaqqsm4hfxq",
-              satoshis: "1999",
+                netWork == 'mainnet'
+                  ? 'bc1p20k3x2c4mglfxr5wa5sgtgechwstpld80kru2cg4gmm4urvuaqqsvapxu0'
+                  : 'tb1p20k3x2c4mglfxr5wa5sgtgechwstpld80kru2cg4gmm4urvuaqqsm4hfxq',
+              satoshis: '1999',
             },
           },
           options: {
@@ -466,12 +452,10 @@ export default function ShowBuzzPage() {
           },
         };
 
-        const buzzResult = (await dealBtcInscribe(
-          paramsPic as any
-        )) as InscribeTxIdResult;
+        const buzzResult = (await dealBtcInscribe(paramsPic as any)) as InscribeTxIdResult;
         // console.log("buzzPicResult ", JSON.stringify(buzzResult));
-        if (buzzResult.revealTxIds[0] != "") {
-          const attachID = "metafile://" + buzzResult.revealTxIds[0] + "i0";
+        if (buzzResult.revealTxIds[0] != '') {
+          const attachID = 'metafile://' + buzzResult.revealTxIds[0] + 'i0';
           finalBody.attachments = [attachID];
         }
 
@@ -485,7 +469,7 @@ export default function ShowBuzzPage() {
 
         // const imageRes=await
       }
-      console.log("finalBody ", JSON.stringify(finalBody));
+      console.log('finalBody ', JSON.stringify(finalBody));
 
       const params = {
         data: {
@@ -493,23 +477,23 @@ export default function ShowBuzzPage() {
           revealOutValue: 546,
           metaidDataList: [
             {
-              operation: "create",
+              operation: 'create',
               revealAddr: nowBtcWallet.getAddress(),
               body: JSON.stringify(finalBody),
-              path: "/protocols/simplebuzz",
-              contentType: "text/plain;utf-8",
-              flag: "metaid",
-              version: "1.0.0",
-              encoding: "utf-8",
+              path: '/protocols/simplebuzz',
+              contentType: 'text/plain;utf-8',
+              flag: 'metaid',
+              version: '1.0.0',
+              encoding: 'utf-8',
             },
           ],
           changeAddress: nowBtcWallet.getAddress(),
           service: {
             address:
-              netWork == "mainnet"
-                ? "bc1p20k3x2c4mglfxr5wa5sgtgechwstpld80kru2cg4gmm4urvuaqqsvapxu0"
-                : "tb1p20k3x2c4mglfxr5wa5sgtgechwstpld80kru2cg4gmm4urvuaqqsm4hfxq",
-            satoshis: "1999",
+              netWork == 'mainnet'
+                ? 'bc1p20k3x2c4mglfxr5wa5sgtgechwstpld80kru2cg4gmm4urvuaqqsvapxu0'
+                : 'tb1p20k3x2c4mglfxr5wa5sgtgechwstpld80kru2cg4gmm4urvuaqqsm4hfxq',
+            satoshis: '1999',
           },
         },
         options: {
@@ -517,12 +501,14 @@ export default function ShowBuzzPage() {
         },
       };
 
-      console.log("params ", JSON.stringify(params));
+      console.log('params ', JSON.stringify(params));
 
       setModalVisible(true);
 
-      const { title, descriptions, component, needEstimated } =
-        actionDispatcher("Inscribe", ActionType.Authorize);
+      const { title, descriptions, component, needEstimated } = actionDispatcher(
+        'Inscribe',
+        ActionType.Authorize,
+      );
       setActionName(title);
       setComponentInfo({ component, params: params });
       setDescriptions(descriptions);
@@ -531,13 +517,12 @@ export default function ShowBuzzPage() {
       // BuzzBtcNext(params);
     } else {
       // setPostBuzz(false);
-      setShowSuccess(true);
-      console.log("images ", images[0]);
+      console.log('images ', images[0]);
       // const fileType =
       //   images[0].type ||
       //   getFileType(images[0].fileName || images[0].uri);
       const fileType = getFileType(images[0]);
-      console.log("fileType ", fileType);
+      console.log('fileType ', fileType);
       const uri = images[0];
 
       const hex = await getImageAsBase64(uri);
@@ -548,31 +533,28 @@ export default function ShowBuzzPage() {
       };
 
       const buzzOptions: BuzzOptions = {
-        content: "周二愉快",
+        content: '周二愉快',
         images: [attachmentItem],
-        network: "mainnet",
+        network: 'mainnet',
       };
 
       const metaidCon = new MetaIdConsumer();
       const buzz = await metaidCon.createBuzz(buzzOptions);
-      console.log("buzz ", buzz);
+      console.log('buzz ', buzz);
     }
   }
   async function BuzzBtcNext() {
     if (needEstimated) {
       try {
         const data = metaidComponentRef.current.getEstimatedData();
-        const { nextComponent, estimate } = actionDispatcher(
-          actionName,
-          ActionType.Authorize
-        );
-        console.log(" 设置参数完成：", data);
+        const { nextComponent, estimate } = actionDispatcher(actionName, ActionType.Authorize);
+        console.log(' 设置参数完成：', data);
         const params = await estimate(data);
         setNeedEstimated(false);
         setComponentInfo({ component: nextComponent, params });
-        console.log("estimate 返回：", params);
+        console.log('estimate 返回：', params);
       } catch (e) {
-        console.log("调用报错" + e);
+        console.log('调用报错' + e);
       }
     } else {
       // console.log("进行下一步处理");
@@ -581,30 +563,30 @@ export default function ShowBuzzPage() {
   }
 
   async function BuzzBtcConfirm() {
-    const { process } = actionDispatcher("Inscribe", "authorize" as ActionType);
-    const data = await process(componentInfo.params, "");
-    if (data.commitTxId != "") {
-      console.log("process 返回：", JSON.stringify(data));
+    const { process } = actionDispatcher('Inscribe', 'authorize' as ActionType);
+    const data = await process(componentInfo.params, '');
+    if (data.commitTxId != '') {
+      console.log('process 返回：', JSON.stringify(data));
       setModalVisible(false);
       setShowSuccess(true);
     }
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }}>
       <LoadingModal isShow={isShowLoading} />
 
       <Modal transparent={true} visible={isShowSuccess}>
         <View
           style={{
             flex: 1,
-            backgroundColor: "rgba(0,0,0,0.5)",
-            justifyContent: "center",
+            backgroundColor: 'rgba(0,0,0,0.5)',
+            justifyContent: 'center',
           }}
         >
           <View
             style={{
-              backgroundColor: "#fff",
+              backgroundColor: '#fff',
               padding: 20,
               borderTopRightRadius: 10,
               borderTopLeftRadius: 10,
@@ -612,91 +594,75 @@ export default function ShowBuzzPage() {
               margin: 30,
             }}
           >
-            <Text
-              style={{ fontSize: 16, fontWeight: "bold", textAlign: "center" }}
-            >
-              Success
-            </Text>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', textAlign: 'center' }}>Success</Text>
             <Image
               style={{
                 width: 120,
                 height: 113,
-                alignSelf: "center",
+                alignSelf: 'center',
                 marginTop: 20,
               }}
-              source={require("../../../image/buzz_success_icon.png")}
+              source={require('../../../image/buzz_success_icon.png')}
             />
 
-            <Text
-              style={[
-                { textAlign: "center", marginTop: 20 },
-                metaStyles.smallDefaultText,
-              ]}
-            >
+            <Text style={[{ textAlign: 'center', marginTop: 20 }, metaStyles.smallDefaultText]}>
               Please Check This Post In The Following Web3 Application.
             </Text>
 
-            <View style={{ flexDirection: "row", marginTop: 10 }}>
-              <View style={{ alignItems: "center", flex: 1 }}>
+            <View style={{ flexDirection: 'row', marginTop: 10 }}>
+              <View style={{ alignItems: 'center', flex: 1 }}>
                 <Image
                   style={{ width: 32, height: 32 }}
-                  source={require("../../../image/buzz_shownow_icon.png")}
+                  source={require('../../../image/buzz_shownow_icon.png')}
                 />
-                <Text style={{ color: "#333333", fontSize: 12, marginTop: 3 }}>
-                  ShowNow
-                </Text>
+                <Text style={{ color: '#333333', fontSize: 12, marginTop: 3 }}>ShowNow</Text>
               </View>
 
-              <View style={{ alignItems: "center", flex: 1 }}>
+              <View style={{ alignItems: 'center', flex: 1 }}>
                 <Image
                   style={{ width: 32, height: 32 }}
-                  source={require("../../../image/buzz_bitbuzz_icon.png")}
+                  source={require('../../../image/buzz_bitbuzz_icon.png')}
                 />
-                <Text style={{ color: "#333333", fontSize: 12, marginTop: 3 }}>
-                  BitBuzz
-                </Text>
+                <Text style={{ color: '#333333', fontSize: 12, marginTop: 3 }}>BitBuzz</Text>
               </View>
 
-              <View style={{ alignItems: "center", flex: 1 }}>
+              <View style={{ alignItems: 'center', flex: 1 }}>
                 <Image
                   style={{ width: 32, height: 32 }}
-                  source={require("../../../image/buzz_banana_icon.png")}
+                  source={require('../../../image/buzz_banana_icon.png')}
                 />
-                <Text style={{ color: "#333333", fontSize: 12, marginTop: 3 }}>
-                  Bigbanana
-                </Text>
+                <Text style={{ color: '#333333', fontSize: 12, marginTop: 3 }}>Bigbanana</Text>
               </View>
             </View>
 
             <View
               style={{
-                flexDirection: "row",
+                flexDirection: 'row',
                 marginTop: 30,
-                justifyContent: "space-around",
+                justifyContent: 'space-around',
               }}
             >
               <TouchableWithoutFeedback
                 onPress={() => {
-                  // setPostBuzz(false);
                   setShowSuccess(false);
-                  navigate("HomePage");
+                  navigate('HomePage');
                 }}
               >
                 <View
                   style={[
                     {
-                      flexDirection: "row",
+                      flexDirection: 'row',
                       height: 48,
                       flex: 1,
                       backgroundColor: themeColor,
                       borderRadius: 23,
-                      alignItems: "center",
-                      justifyContent: "center",
+                      alignItems: 'center',
+                      justifyContent: 'center',
                       marginBottom: 20,
                     },
                   ]}
                 >
-                  <Text style={{ color: "white", fontSize: 16 }}>Confirm</Text>
+                  <Text style={{ color: 'white', fontSize: 16 }}>Confirm</Text>
                 </View>
               </TouchableWithoutFeedback>
             </View>
@@ -706,37 +672,35 @@ export default function ShowBuzzPage() {
 
       {/* btc buzz ui */}
       <Modal animationType="slide" visible={modalVisible}>
-        <SafeAreaView
-          style={{ flex: 1, margin: Platform.OS === "ios" ? 30 : 0 }}
-        >
+        <SafeAreaView style={{ flex: 1, margin: Platform.OS === 'ios' ? 30 : 0 }}>
           <View
             style={{
               flex: 1,
               margin: 20,
-              justifyContent: "center",
-              alignItems: "center",
+              justifyContent: 'center',
+              alignItems: 'center',
             }}
           >
             <View
               style={{
-                alignItems: "center",
-                justifyContent: "center",
+                alignItems: 'center',
+                justifyContent: 'center',
                 marginTop: 20,
               }}
             >
               <MaskedView
                 style={{
-                  flexDirection: "row",
+                  flexDirection: 'row',
                   height: 60,
                 }}
                 maskElement={
                   <Text
                     style={{
                       fontSize: 20,
-                      textAlign: "center",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      fontWeight: "bold",
+                      textAlign: 'center',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      fontWeight: 'bold',
                     }}
                   >
                     AUTHORIZE
@@ -744,7 +708,7 @@ export default function ShowBuzzPage() {
                 }
               >
                 <LinearGradient
-                  colors={["#6CE5F7", "#1F2CFF"]}
+                  colors={['#6CE5F7', '#1F2CFF']}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
                   style={{ flex: 1 }}
@@ -754,17 +718,17 @@ export default function ShowBuzzPage() {
 
             <ScrollView
               style={{
-                overflow: "scroll", // overflow-y-auto（React Native 用 'scroll' 控制垂直滚动）
+                overflow: 'scroll', // overflow-y-auto（React Native 用 'scroll' 控制垂直滚动）
                 borderRadius: 12, // rounded-lg（大圆角，约为 12）
-                backgroundColor: "#F9FAFB", // bg-gray-50（Tailwind 的 gray-50 大致为 #F9FAFB）
-                width: "100%", // w-full
+                backgroundColor: '#F9FAFB', // bg-gray-50（Tailwind 的 gray-50 大致为 #F9FAFB）
+                width: '100%', // w-full
               }}
             >
               <View
                 style={{
                   padding: 16, // p-4 对应 16px
                   gap: 8, // space-y-2 对应 8px 的垂直间距（React Native 使用 gap 需要较新版本）
-                  flexDirection: "column",
+                  flexDirection: 'column',
                 }}
               >
                 {componentInfo
@@ -780,8 +744,8 @@ export default function ShowBuzzPage() {
                           <View
                             key={index}
                             style={{
-                              flexDirection: "row",
-                              width: "100%",
+                              flexDirection: 'row',
+                              width: '100%',
                               gap: 2,
                             }}
                           >
@@ -795,7 +759,7 @@ export default function ShowBuzzPage() {
                             <Text style={{ flex: 1 }}>{description}</Text>
                           </View>
                         ))}
-                      </View>
+                      </View>,
                     )
                   : null}
               </View>
@@ -803,12 +767,12 @@ export default function ShowBuzzPage() {
 
             <View
               style={{
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "center",
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
                 paddingTop: 24, // pt-6 = 6 * 4
                 paddingBottom: 48, // pb-12 = 12 * 4
-                width: "100%",
+                width: '100%',
                 gap: 8, // gap-2 = 2 * 4
               }}
             >
@@ -822,15 +786,15 @@ export default function ShowBuzzPage() {
                 style={{
                   width: 120,
                   borderRadius: 24, // rounded-3xl ≈ 24
-                  backgroundColor: "#D0E8FF", // 替代 'bg-blue-light'，请确认实际颜色
+                  backgroundColor: '#D0E8FF', // 替代 'bg-blue-light'，请确认实际颜色
                   paddingVertical: 16, // py-4 = 4 * 4
                 }}
               >
                 <Text
                   style={{
-                    textAlign: "center",
+                    textAlign: 'center',
                     fontSize: 14, // text-sm ≈ 14
-                    color: "#007AFF", // 请用你实际定义的蓝色
+                    color: '#007AFF', // 请用你实际定义的蓝色
                   }}
                 >
                   Cancel
@@ -845,18 +809,18 @@ export default function ShowBuzzPage() {
                 style={{
                   width: 120,
                   borderRadius: 24, // rounded-3xl ≈ 24px
-                  backgroundColor: "#007AFF", // 替换为你的主色值
+                  backgroundColor: '#007AFF', // 替换为你的主色值
                   paddingVertical: 16, // py-4 ≈ 16px
                 }}
               >
                 <Text
                   style={{
-                    textAlign: "center",
+                    textAlign: 'center',
                     fontSize: 14, // text-sm ≈ 14px
-                    color: "#FFFFFF", // text-white
+                    color: '#FFFFFF', // text-white
                   }}
                 >
-                  {needEstimated ? "Next" : "Confirm"}
+                  {needEstimated ? 'Next' : 'Confirm'}
                 </Text>
               </Pressable>
             </View>
@@ -876,60 +840,51 @@ export default function ShowBuzzPage() {
             >
               <View
                 style={{
-                  backgroundColor: "#fff",
+                  backgroundColor: '#fff',
                   padding: 10,
                   borderTopRightRadius: 10,
                   borderTopLeftRadius: 10,
                   paddingBottom: 40,
                 }}
               >
-                <View style={{ flexDirection: "row" }}>
-                  <Text style={{ fontSize: 16, fontWeight: "bold" }}>
-                    New Buzz
-                  </Text>
+                <View style={{ flexDirection: 'row' }}>
+                  <Text style={{ fontSize: 16, fontWeight: 'bold' }}>New Buzz</Text>
                 </View>
 
                 <View style={{}}>
-                  <Text
-                    style={[metaStyles.smallDefaultText, { marginTop: 30 }]}
-                  >
+                  <Text style={[metaStyles.smallDefaultText, { marginTop: 30 }]}>
                     Select Networks
                   </Text>
                   <View
                     style={{
                       marginTop: 20,
-                      flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "space-between",
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
                     }}
                   >
                     <View
                       style={{
-                        flexDirection: "row",
+                        flexDirection: 'row',
                         flex: 1,
-                        alignItems: "center",
+                        alignItems: 'center',
                       }}
                     >
                       {/* <TouchableWithoutFeedback
 onPress={()=>{
-
 }}
 >
   <View>
-
   </View>
-
 </TouchableWithoutFeedback> */}
                       <TouchableWithoutFeedback
                         onPress={() => {
                           setBitcoinNet(true);
                         }}
                       >
-                        <View
-                          style={{ flexDirection: "row", alignItems: "center" }}
-                        >
+                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                           <Image
-                            source={require("../../../image/logo_btc.png")}
+                            source={require('../../../image/logo_btc.png')}
                             style={{ width: 45, height: 45 }}
                           />
                           <View style={{ marginLeft: 10 }}>
@@ -940,12 +895,12 @@ onPress={()=>{
 
                           {isBitcoinNet == true ? (
                             <Image
-                              source={require("../../../image/buzz_chain_select_icon.png")}
+                              source={require('../../../image/buzz_chain_select_icon.png')}
                               style={{ width: 16, height: 16 }}
                             />
                           ) : (
                             <Image
-                              source={require("../../../image/buzz_chain_normal_icon.png")}
+                              source={require('../../../image/buzz_chain_normal_icon.png')}
                               style={{ width: 16, height: 16 }}
                             />
                           )}
@@ -964,9 +919,9 @@ onPress={()=>{
 
                     <View
                       style={{
-                        flexDirection: "row",
+                        flexDirection: 'row',
                         flex: 1.1,
-                        alignItems: "center",
+                        alignItems: 'center',
                       }}
                     >
                       <TouchableWithoutFeedback
@@ -974,19 +929,13 @@ onPress={()=>{
                           setBitcoinNet(false);
                         }}
                       >
-                        <View
-                          style={{ flexDirection: "row", alignItems: "center" }}
-                        >
+                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                           <Image
-                            source={require("../../../image/logo_mvc.png")}
+                            source={require('../../../image/logo_mvc.png')}
                             style={{ width: 45, height: 45 }}
                           />
-                          <View
-                            style={{ marginLeft: 10, justifyContent: "center" }}
-                          >
-                            <Text style={{ fontSize: 12 }}>
-                              Microvisonchain
-                            </Text>
+                          <View style={{ marginLeft: 10, justifyContent: 'center' }}>
+                            <Text style={{ fontSize: 12 }}>Microvisonchain</Text>
                             {/* <Text style={{ marginTop: 10, fontSize: 14, color: "#666" }}>
                 sdfewfwsf
               </Text> */}
@@ -994,15 +943,15 @@ onPress={()=>{
                               <View
                                 style={{
                                   marginTop: 3,
-                                  backgroundColor: "rgba(247, 147, 26, 0.2)",
+                                  backgroundColor: 'rgba(247, 147, 26, 0.2)',
                                   borderRadius: 10,
-                                  alignItems: "center",
+                                  alignItems: 'center',
                                   paddingVertical: 2,
                                   paddingHorizontal: 5,
                                 }}
                               >
-                                <Text style={{ fontSize: 6, color: "#FF981C" }}>
-                                  Bitcoin sidechain{" "}
+                                <Text style={{ fontSize: 6, color: '#FF981C' }}>
+                                  Bitcoin sidechain{' '}
                                 </Text>
                               </View>
                             </View>
@@ -1014,12 +963,12 @@ onPress={()=>{
 
                       {isBitcoinNet == true ? (
                         <Image
-                          source={require("../../../image/buzz_chain_normal_icon.png")}
+                          source={require('../../../image/buzz_chain_normal_icon.png')}
                           style={{ width: 16, height: 16 }}
                         />
                       ) : (
                         <Image
-                          source={require("../../../image/buzz_chain_select_icon.png")}
+                          source={require('../../../image/buzz_chain_select_icon.png')}
                           style={{ width: 16, height: 16 }}
                         />
                       )}
@@ -1029,15 +978,11 @@ onPress={()=>{
 
                 {/* buzz public */}
                 <View>
-                  <Text
-                    style={[metaStyles.smallDefaultText, { marginTop: 10 }]}
-                  >
-                    Public
-                  </Text>
+                  <Text style={[metaStyles.smallDefaultText, { marginTop: 10 }]}>Public</Text>
                   <View>
                     <TextInput
                       // placeholder={t("m_import_web_title")}
-                      placeholder={"What is happening?"}
+                      placeholder={'What is happening?'}
                       multiline={true}
                       numberOfLines={6}
                       style={[
@@ -1045,7 +990,7 @@ onPress={()=>{
                         {
                           paddingVertical: 20,
                           height: 135,
-                          textAlignVertical: "top",
+                          textAlignVertical: 'top',
                         },
                       ]}
                       onChangeText={(text) => {
@@ -1057,12 +1002,12 @@ onPress={()=>{
 
                   <TouchableWithoutFeedback
                     onPress={() => {
-                      console.log("pickImage");
+                      console.log('pickImage');
                       pickImage();
                     }}
                   >
                     <Image
-                      source={require("../../../image/buzz_picture_icon.png")}
+                      source={require('../../../image/buzz_picture_icon.png')}
                       style={{ width: 20, height: 20, marginTop: 10 }}
                     />
                   </TouchableWithoutFeedback>
@@ -1084,7 +1029,7 @@ onPress={()=>{
                           onPress={() => deleteImage(index)}
                         >
                           <Image
-                            source={require("../../../image/buzz_delete_icon.png")} // 删除图标的路径
+                            source={require('../../../image/buzz_delete_icon.png')} // 删除图标的路径
                             style={styles.deleteIcon}
                           />
                         </TouchableOpacity>
@@ -1106,9 +1051,9 @@ onPress={()=>{
 
                 <View
                   style={{
-                    flexDirection: "row",
+                    flexDirection: 'row',
                     marginTop: 30,
-                    justifyContent: "space-around",
+                    justifyContent: 'space-around',
                   }}
                 >
                   <TouchableWithoutFeedback
@@ -1119,18 +1064,18 @@ onPress={()=>{
                     <View
                       style={[
                         {
-                          flexDirection: "row",
+                          flexDirection: 'row',
                           height: 48,
                           flex: 1,
                           backgroundColor: themeColor,
                           borderRadius: 23,
-                          alignItems: "center",
-                          justifyContent: "center",
+                          alignItems: 'center',
+                          justifyContent: 'center',
                           marginBottom: 20,
                         },
                       ]}
                     >
-                      <Text style={{ color: "white", fontSize: 16 }}>OK</Text>
+                      <Text style={{ color: 'white', fontSize: 16 }}>OK</Text>
                     </View>
                   </TouchableWithoutFeedback>
                 </View>

@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Metalet",
-    "slug": "Metalet",
-    "version": "3.4.3",
+    "name": "IDChat",
+    "slug": "idchat",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -11,11 +11,13 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "buildNumber": "78",
+      "buildNumber": "1",
       "supportsTablet": true,
-      "bundleIdentifier": "com.metalet.swallet",
+      "bundleIdentifier": "com.meta.idchat",
       "infoPlist": {
         "NSCameraUsageDescription": "Used to scan QR codes to quickly import wallet addresses and complete transfers.",
         "ITSAppUsesNonExemptEncryption": false
@@ -30,15 +32,12 @@
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.metalet.utxowallet",
-      "icon": "./assets/icon.png",
-      "versionCode": 76,
+      "package": "com.meta.idchat",
+      "versionCode": 1,
       "permissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.CAMERA_ROLL",
-        "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO",
         "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO"
       ]
@@ -48,7 +47,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "db161169-c641-419c-998d-583ff238ecd7"
+        "projectId": "788bd33f-bf04-4a48-b9e3-b77226e30bae"
       }
     },
     "plugins": [
@@ -64,6 +63,7 @@
           "photosPermission": "The app accesses your photos to let you share them with your friends."
         }
       ]
-    ]
+    ],
+    "owner": "showdev"
   }
 }

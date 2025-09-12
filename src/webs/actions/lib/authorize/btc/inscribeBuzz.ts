@@ -80,7 +80,7 @@ export async function dealBtcInscribe({
   data: Omit<InscriptionRequest, "commitTxPrevOutputList">;
   options?: { noBroadcast: boolean };
 }): Promise<InscribeHexResult | InscribeTxIdResult> {
-  console.log("inscribe 方法");
+  console.log("inscribe ");
   const wallet = await getCurrentWallet(Chain.BTC);
   const address = wallet.getAddress();
   const utxos = await getBtcUtxos(
@@ -88,7 +88,7 @@ export async function dealBtcInscribe({
     wallet.getScriptType() === ScriptType.P2PKH,
     true
   );
-  console.log("inscribe 方法11111");
+  console.log("inscribe 11111");
   const metaIdPinUnspentOutputsObj = await getMetaIdPinUnspentOutputsObj();
   const metaIdPinUnspentOutputs = metaIdPinUnspentOutputsObj[address] || [];
   const btcUnspentOutputs = utxos.map(
@@ -102,7 +102,7 @@ export async function dealBtcInscribe({
       utxo.confirmed ||
       metaIdPinUnspentOutputs.includes(`${utxo.txId}:${utxo.outputIndex}`)
   );
-  console.log("inscribe 方法222221");
+  console.log("inscribe 222221");
   // try {
   const { commitTx, revealTxs } = wallet.signTx(SignType.INSCRIBE_METAIDPIN, {
     utxos,
@@ -110,7 +110,7 @@ export async function dealBtcInscribe({
     metaidDataList,
     service,
   });
-  console.log("inscribe 方法333");
+  console.log("inscribe 333");
 
   const commitCost =
     utxos.reduce((acc, utxo) => acc + utxo.satoshis, 0) -

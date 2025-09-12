@@ -8,50 +8,51 @@ import {
   StyleSheet,
   TouchableWithoutFeedback,
   Keyboard,
-} from "react-native";
-import React, { useCallback, useState } from "react";
+} from 'react-native';
+import React, { useCallback, useState } from 'react';
 import {
   RoundSimButton,
   TitleBar,
   useEasyToast,
   LoadingModal,
   // GradientAvatar,
-} from "../constant/Widget";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { metaStyles, semiTransparentGray } from "../constant/Constants";
-import EasyToast from "react-native-easy-toast";
-import { ActivityIndicator } from "react-native-paper";
+} from '../constant/Widget';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { metaStyles, semiTransparentGray } from '../constant/Constants';
+import EasyToast from 'react-native-easy-toast';
+import { ActivityIndicator } from 'react-native-paper';
 
-import { LinearGradient } from "expo-linear-gradient";
+import { LinearGradient } from 'expo-linear-gradient';
 import {
   CurrentAccountIDKey,
   CurrentWalletIDKey,
   wallets_key,
   walllet_address_type_key,
   createStorage,
-} from "../utils/AsyncStorageUtil";
+} from '../utils/AsyncStorageUtil';
 
-import { useData } from "../hooks/MyProvider";
-import { AccountsOptions, WalletBean } from "../bean/WalletBean";
-import { MetaletWalletManager } from "../wallet/MetaletWalletManager";
-import { AddressType, Chain, CoinType } from "@metalet/utxo-wallet-service";
-import { getRandomColorList } from "../utils/MetaFunUiils";
-import MetaletWallet from "../wallet/MetaletWallet";
-import { BtcWallet, MvcWallet } from "@metalet/utxo-wallet-service";
+import { useData } from '../hooks/MyProvider';
+import { AccountsOptions, WalletBean } from '../bean/WalletBean';
+import { MetaletWalletManager } from '../wallet/MetaletWalletManager';
+import { AddressType, Chain, CoinType } from '@metalet/utxo-wallet-service';
+import { getRandomColorList } from '../utils/MetaFunUiils';
+import MetaletWallet from '../wallet/MetaletWallet';
+import { BtcWallet, MvcWallet } from '@metalet/utxo-wallet-service';
 import {
   getRandomID,
   getStorageWallets,
   getWalletBeans,
   getWalletNetwork,
   isNoStorageWallet,
-} from "../utils/WalletUtils";
-import { useTranslation } from "react-i18next";
-import { navigate } from "@/base/NavigationService";
+} from '../utils/WalletUtils';
+import { useTranslation } from 'react-i18next';
+import { navigate } from '@/base/NavigationService';
+import useWalletStore from '@/stores/useWalletStore';
 
 const storage = createStorage();
 export default function ImportWalletNetPage({ route }) {
-  const toastRef = useEasyToast("center");
-  const [mnemonic, setMneMonic] = useState("");
+  const toastRef = useEasyToast('center');
+  const [mnemonic, setMneMonic] = useState('');
   const { walletManager, updateWalletManager } = useData();
 
   // 当前钱包
@@ -65,8 +66,8 @@ export default function ImportWalletNetPage({ route }) {
   const { mvcPath, updateMvcPath } = useData();
   const { type } = route.params;
 
-
   const { t } = useTranslation();
+  const { setCurrentWallet } = useWalletStore();
 
   // const showToast = useCallback(() => {
   //   toastRef.current?.show('Hello World!', 2000, () => console.log('Toast dismissed'));
@@ -83,8 +84,8 @@ export default function ImportWalletNetPage({ route }) {
       return;
     }
 
-    console.log("import wallet mode",type);
-    
+    console.log('import wallet mode', type);
+
     setObj({ ...obj, isShow: true });
 
     //wallet
@@ -93,7 +94,7 @@ export default function ImportWalletNetPage({ route }) {
     let wallet_addressType = AddressType.SameAsMvc;
 
     //account
-    let accountName = "Account 1";
+    let accountName = 'Account 1';
     let accountID = Math.random().toString(36).substr(2, 8);
     let accountAddressIndex = 0;
 
@@ -102,16 +103,16 @@ export default function ImportWalletNetPage({ route }) {
 
     if (hasNoWallets) {
       //new
-      walletName = "Wallet 1";
-      console.log("new");
+      walletName = 'Wallet 1';
+      console.log('new');
     } else {
       //add
-      console.log("add");
+      console.log('add');
 
-      walletName = "Wallet " + (wallets.length + 1);
+      walletName = 'Wallet ' + (wallets.length + 1);
     }
 
-    console.log("初始创建的路径是： " + mvcPath);
+    console.log('初始创建的路径是： ' + mvcPath);
     const network = await getWalletNetwork();
 
     let walletBean: WalletBean = {
@@ -123,8 +124,8 @@ export default function ImportWalletNetPage({ route }) {
       addressType: wallet_addressType,
       isBackUp: false,
       isCurrentPathIndex: 0,
-      seed: "",
-      isColdWalletMode:type,
+      seed: '',
+      isColdWalletMode: type,
       accountsOptions: [
         {
           id: accountID,
@@ -137,7 +138,7 @@ export default function ImportWalletNetPage({ route }) {
     };
 
     const btcWallet = new BtcWallet({
-      network: network == "mainnet" ? "mainnet" : "testnet",
+      network: network == 'mainnet' ? 'mainnet' : 'testnet',
       mnemonic: walletBean.mnemonic,
       addressIndex: walletBean.accountsOptions[0].addressIndex,
       addressType: walletBean.addressType,
@@ -145,12 +146,12 @@ export default function ImportWalletNetPage({ route }) {
     });
 
     const seed = btcWallet.getSeed();
-    const saveSeed = seed.toString("hex");
-    console.log("saveSeed", saveSeed);
+    const saveSeed = seed.toString('hex');
+    console.log('saveSeed', saveSeed);
     walletBean.seed = saveSeed;
 
     const mvcWallet = new MvcWallet({
-      network: network == "mainnet" ? "mainnet" : "testnet",
+      network: network == 'mainnet' ? 'mainnet' : 'testnet',
       mnemonic: walletBean.mnemonic,
       addressIndex: walletBean.accountsOptions[0].addressIndex,
       addressType: AddressType.LegacyMvc,
@@ -168,7 +169,7 @@ export default function ImportWalletNetPage({ route }) {
     if (hasNoWallets) {
       await storage.set(wallets_key, [walletBean]);
     } else {
-      console.log("refresh");
+      console.log('refresh');
       const newWallets = [...wallets, walletBean];
       await storage.set(wallets_key, newWallets);
       updateNeedInitWallet(getRandomID());
@@ -188,7 +189,7 @@ export default function ImportWalletNetPage({ route }) {
     setObj({ ...obj, isShow: false });
     // props.navigation.navigate('HomePage')
 
-    navigate("ImportWalletNetWorkPage")
+    navigate('ImportWalletNetWorkPage');
 
     // props.navigation.navigate("ImportWalletNetWorkPage");
 
@@ -339,12 +340,12 @@ export default function ImportWalletNetPage({ route }) {
     return [...wallets, newWallet];
   };
 
-  const [obj, setObj] = useState({ title: "", isShow: false, isCancel: true });
+  const [obj, setObj] = useState({ title: '', isShow: false, isCancel: true });
 
   return (
     <TouchableWithoutFeedback
       onPress={() => {
-        console.log("click");
+        console.log('click');
         Keyboard.dismiss();
       }}
     >
@@ -360,24 +361,24 @@ export default function ImportWalletNetPage({ route }) {
             event={closeModal}
           />
 
-          <Text style={[metaStyles.largeDefaultText, { fontWeight: "bold" }]}>
-            {t("m_import_web_title")}
+          <Text style={[metaStyles.largeDefaultText, { fontWeight: 'bold' }]}>
+            {t('m_import_web_title')}
           </Text>
           <Text style={[metaStyles.smallDefaultText, { marginTop: 20 }]}>
-            {t("m_import_web_notice")}
+            {t('m_import_web_notice')}
           </Text>
           <Text style={[metaStyles.defaultText, { marginTop: 30 }]}>
-           {t("m_import_please_enter")}
+            {t('m_import_please_enter')}
           </Text>
 
           <View>
             <TextInput
-              placeholder=  {t("m_import_web_title")}
+              placeholder={t('m_import_web_title')}
               multiline={true}
               numberOfLines={6}
               style={[
                 metaStyles.textInputDefault,
-                { paddingVertical: 20, height: 135, textAlignVertical: "top" },
+                { paddingVertical: 20, height: 135, textAlignVertical: 'top' },
               ]}
               onChangeText={(text) => {
                 setMneMonic(text.trim());
@@ -414,33 +415,30 @@ export default function ImportWalletNetPage({ route }) {
         </View> */}
 
           <View style={metaStyles.noticeRed}>
-            <View style={{ flexDirection: "row" }}>
+            <View style={{ flexDirection: 'row' }}>
               <Image
-                source={require("../../image/meta_waring_icon.png")}
+                source={require('../../image/meta_waring_icon.png')}
                 style={{ width: 20, height: 20 }}
               />
               <Text
                 style={{
                   fontSize: 16,
-                  color: "#FA5151",
-                  fontWeight: "bold",
+                  color: '#FA5151',
+                  fontWeight: 'bold',
                   marginLeft: 5,
                 }}
               >
-               {t("m_import_warning_title")}
+                {t('m_import_warning_title')}
               </Text>
             </View>
-            <Text style={{ color: "#FA5151", marginTop: 5 }}>
-            {t("m_import_warning_notice")}
-            </Text>
+            <Text style={{ color: '#FA5151', marginTop: 5 }}>{t('m_import_warning_notice')}</Text>
           </View>
 
           <View style={{ flex: 1 }} />
 
           {/* <GradientAvatar/> */}
           <RoundSimButton
-            title={t("c_confirm")}
-            textColor="white"
+            title={t('c_confirm')}
             event={() => {
               // console.log("hello");
               //   toastRef.current?.show('Hello World!', 2000, () => console.log('Toast dismissed'));
@@ -461,15 +459,15 @@ export default function ImportWalletNetPage({ route }) {
 const styles = StyleSheet.create({
   centeredView: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     // backgroundColor: 'rgba(0, 0, 0, 0.1)',
   },
   modalView: {
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
     borderRadius: 10,
     padding: 20,
-    alignItems: "center",
+    alignItems: 'center',
     // elevation: 5,
   },
 });

@@ -11,76 +11,78 @@ import {
   TextInput,
   Button,
   Alert,
-} from "react-native";
-import { metaStyles, themeColor } from "../constant/Constants";
-import { goBack, navigate } from "../base/NavigationService";
+  ImageSourcePropType,
+  ScrollView,
+} from 'react-native';
+import { metaStyles, normalColor, themeColor } from '../constant/Constants';
+import { goBack, navigate } from '../base/NavigationService';
 
-import React, { useRef, useEffect, useState } from "react";
-import EasyToast from "react-native-easy-toast";
-import { LinearGradient } from "expo-linear-gradient";
-import { MaterialTopTabBarProps } from "@react-navigation/material-top-tabs";
-import { TabView, SceneMap, TabBar } from "react-native-tab-view";
-import QRCode from "react-native-qrcode-svg";
-import PasswordPay from "react-native-password-pay";
-import { verifyPassword } from "../utils/WalletUtils";
-import { wallet_password_key, createStorage } from "../utils/AsyncStorageUtil";
-import { SafeAreaView } from "react-native-safe-area-context";
+import React, { useRef, useEffect, useState } from 'react';
+import EasyToast from 'react-native-easy-toast';
+import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialTopTabBarProps } from '@react-navigation/material-top-tabs';
+import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
+import QRCode from 'react-native-qrcode-svg';
+import PasswordPay from 'react-native-password-pay';
+import { verifyPassword } from '../utils/WalletUtils';
+import { wallet_password_key, createStorage } from '../utils/AsyncStorageUtil';
+import { SafeAreaView } from 'react-native-safe-area-context';
 // import { verifyPassword } from "../utils/WalletUtils";
 // import { CameraView } from 'expo-camera/next';
-import Toast from "react-native-toast-message";
-import { useTranslation } from "react-i18next";
-import { Camera, CameraView } from "expo-camera";
+import Toast from 'react-native-toast-message';
+import { useTranslation } from 'react-i18next';
+import { Camera, CameraView } from 'expo-camera';
 
 const storage = createStorage();
 
 export const styles = StyleSheet.create({
   centeredView: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
 
     // backgroundColor: 'rgba(0, 0, 0, 0.1)',
   },
   centeredView2: {
     flex: 1,
-    justifyContent: "flex-end",
-    alignItems: "center",
+    justifyContent: 'flex-end',
+    alignItems: 'center',
     marginBottom: 30,
     marginHorizontal: 10,
 
     // backgroundColor: 'rgba(0, 0, 0, 0.1)',
   },
   modalView: {
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
     borderRadius: 10,
     padding: 30,
-    alignItems: "center",
+    alignItems: 'center',
     // elevation: 5,
   },
   avaterContainer: {
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     width: 50,
     height: 50,
     borderRadius: 50,
-    overflow: "hidden", // 需要设置 overflow: 'hidden' 来裁剪渐变色
+    overflow: 'hidden', // 需要设置 overflow: 'hidden' 来裁剪渐变色
   },
   avaterGradient: {
     flex: 1,
-    width: "100%",
+    width: '100%',
     borderRadius: 50,
   },
   indicator: {
     // width: 30,
     height: 3,
-    backgroundColor: "blue",
+    backgroundColor: 'blue',
     marginRight: 20,
-    alignItems: "center",
+    alignItems: 'center',
   },
 });
 
 //1. 白色组件填充 "#F3F3FF"
-export const RoundSimButton = ({
+export const RoundSimButton1 = ({
   title,
   event,
   color = themeColor,
@@ -93,24 +95,54 @@ export const RoundSimButton = ({
         style={[
           roundStytle,
           {
-            flexDirection: "row",
+            flexDirection: 'row',
             height: 48,
-            width: "100%",
+            width: '100%',
             backgroundColor: color,
-            borderRadius: 23,
-            alignItems: "center",
-            justifyContent: "center",
+            borderRadius: 13,
+            alignItems: 'center',
+            justifyContent: 'center',
             marginBottom: 20,
+            borderColor: '#333333',
+            borderWidth: 1,
           },
         ]}
       >
-        <Text
-          style={[
-            { textAlign: "center" },
-            { color: textColor },
-            { fontSize: 16 },
-          ]}
-        >
+        <Text style={[{ textAlign: 'center' }, { color: textColor }, { fontSize: 16 }]}>
+          {title}
+        </Text>
+      </View>
+    </TouchableWithoutFeedback>
+  );
+};
+
+export const RoundSimButton = ({
+  title,
+  event,
+  color = themeColor,
+  textColor = normalColor,
+  roundStytle = {},
+}) => {
+  return (
+    <TouchableWithoutFeedback onPress={event}>
+      <View
+        style={[
+          roundStytle,
+          {
+            flexDirection: 'row',
+            height: 48,
+            width: '100%',
+            backgroundColor: color,
+            borderRadius: 17,
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginBottom: 20,
+            borderColor: normalColor,
+            borderWidth: 1,
+          },
+        ]}
+      >
+        <Text style={[{ textAlign: 'center' }, { color: textColor }, { fontSize: 16 }]}>
           {title}
         </Text>
       </View>
@@ -130,25 +162,19 @@ export const RoundSimButtonFlee = ({
       <View
         style={[
           {
-            flexDirection: "row",
+            flexDirection: 'row',
             height: 48,
-            width: "100%",
+            width: '100%',
             backgroundColor: color,
             borderRadius: 23,
-            alignItems: "center",
-            justifyContent: "center",
+            alignItems: 'center',
+            justifyContent: 'center',
             marginBottom: 20,
           },
           style,
         ]}
       >
-        <Text
-          style={[
-            { textAlign: "center" },
-            { color: textColor },
-            { fontSize: 16 },
-          ]}
-        >
+        <Text style={[{ textAlign: 'center' }, { color: textColor }, { fontSize: 16 }]}>
           {title}
         </Text>
       </View>
@@ -224,7 +250,7 @@ export const RoundSimButtonFlee = ({
 
 //2.title bar
 export const TitleBar = ({
-  title = "",
+  title = '',
   event = (props) => {
     goBack();
   },
@@ -233,27 +259,24 @@ export const TitleBar = ({
     <TouchableWithoutFeedback onPress={event}>
       <View
         style={{
-          flexDirection: "row",
+          flexDirection: 'row',
           marginLeft: 20,
           marginTop: 5,
           height: 44,
-          alignItems: "center",
+          alignItems: 'center',
         }}
       >
         <Image
-          source={require("../../image/meta_back_icon.png")}
+          source={require('../../image/meta_back_icon.png')}
           style={{ width: 22, height: 22 }}
         />
         <Text
-          style={[
-            { textAlign: "center", marginRight: 40, marginLeft: 15 },
-            metaStyles.titleText,
-          ]}
+          style={[{ textAlign: 'center', marginRight: 40, marginLeft: 15 }, metaStyles.titleText]}
         >
           {title}
         </Text>
 
-        <Text style={{ marginRight: 20, color: "#333", fontSize: 16 }}> </Text>
+        <Text style={{ marginRight: 20, color: '#333', fontSize: 16 }}> </Text>
       </View>
     </TouchableWithoutFeedback>
   );
@@ -306,7 +329,7 @@ export const TitleBar = ({
 // };
 
 //3.hook toast
-export const useEasyToast = (position: "top" | "bottom" | "center") => {
+export const useEasyToast = (position: 'top' | 'bottom' | 'center') => {
   const toastRef = useRef<EasyToast>(null);
 
   useEffect(() => {
@@ -319,12 +342,7 @@ export const useEasyToast = (position: "top" | "bottom" | "center") => {
 };
 
 //4.loading Modal 弹框来着
-export const LoadingModal = ({
-  isShow = true,
-  title = "",
-  isCancel = true,
-  event = () => {},
-}) => {
+export const LoadingModal = ({ isShow = true, title = '', isCancel = true, event = () => {} }) => {
   // const [obj, setObj] = useState({ title: title, isShow: isShow ,isCancel:isCancel});
 
   // animationType="slide"
@@ -351,7 +369,7 @@ export const LoadingModal = ({
       >
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
-            <ActivityIndicator size={"large"} color={"#fff"} />
+            <ActivityIndicator size={'large'} color={'#fff'} />
           </View>
         </View>
       </TouchableWithoutFeedback>
@@ -362,7 +380,7 @@ export const LoadingModal = ({
 //5.loading Modal 弹框来着
 export const LoadingNoticeModal = ({
   isShow = true,
-  title = "",
+  title = '',
   isCancel = true,
   event = () => {},
 }) => {
@@ -377,7 +395,7 @@ export const LoadingNoticeModal = ({
       >
         <View style={styles.centeredView2}>
           <View style={styles.modalView}>
-            <Text style={{ color: "#fff", fontSize: 16 }}>{title}</Text>
+            <Text style={{ color: '#fff', fontSize: 16 }}>{title}</Text>
           </View>
         </View>
       </TouchableWithoutFeedback>
@@ -400,8 +418,8 @@ export const GradientAvatar = ({
   defaultAvatarColor?: string[];
 }) => {
   const getRandomColor = () => {
-    const letters = "0123456789ABCDEF";
-    let color = "#";
+    const letters = '0123456789ABCDEF';
+    let color = '#';
     for (let i = 0; i < 6; i++) {
       color += letters[Math.floor(Math.random() * 16)];
     }
@@ -444,21 +462,19 @@ export const NoMoreDataView = ({ isShow = false }) => {
     <View
       style={{
         flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        width: "100%",
-        height: "100%",
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: '100%',
+        height: '100%',
         // opacity: isShow?1:0,
       }}
     >
       <Image
-        source={require("../../image/meta_no_more_data_icon.png")}
+        source={require('../../image/meta_no_more_data_icon.png')}
         style={{ width: 38, height: 53 }}
       />
 
-      <Text style={[metaStyles.grayTextdefault66, { marginTop: 20 }]}>
-        No more data
-      </Text>
+      <Text style={[metaStyles.grayTextdefault66, { marginTop: 20 }]}>No more data</Text>
     </View>
   );
 };
@@ -472,7 +488,7 @@ export const CustomTabBar = ({
   isSmallTitle = false,
 }) => {
   return (
-    <View style={{ flexDirection: "row", backgroundColor: "white" }}>
+    <View style={{ flexDirection: 'row', backgroundColor: 'white' }}>
       {state.routes.map((route, index) => {
         const { options } = descriptors[route.key];
         const label = options.title !== undefined ? options.title : route.name;
@@ -481,7 +497,7 @@ export const CustomTabBar = ({
 
         const onPress = () => {
           const event = navigation.emit({
-            type: "tabPress",
+            type: 'tabPress',
             target: route.key,
           });
 
@@ -493,7 +509,7 @@ export const CustomTabBar = ({
         let fontSize = isSmallTitle ? 12 : 16;
         return (
           <TouchableOpacity activeOpacity={1} key={route.key} onPress={onPress}>
-            <View style={{ alignItems: "center" }}>
+            <View style={{ alignItems: 'center' }}>
               <Text
                 key={index}
                 style={{
@@ -501,10 +517,10 @@ export const CustomTabBar = ({
                   // marginHorizontal: 10,
                   // paddingRight: 15,
                   marginVertical: 5,
-                  fontWeight: isFocused ? "bold" : "normal",
-                  color: isFocused ? "#333333" : "#666666",
+                  fontWeight: isFocused ? 'bold' : 'normal',
+                  color: isFocused ? '#333333' : '#666666',
                   paddingRight: 20,
-                  textAlign: "center",
+                  textAlign: 'center',
                 }}
               >
                 {label}
@@ -512,7 +528,7 @@ export const CustomTabBar = ({
               {isFocused && isShowIndicator && (
                 <LinearGradient
                   // colors={["#FFD700", "#FF6347"]}
-                  colors={["#6CE5F7", "#1F2CFF"]}
+                  colors={['#6CE5F7', '#1F2CFF']}
                   style={[styles.indicator, { width: label.length * 4 }]}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
@@ -530,55 +546,42 @@ export const CustomTabBar = ({
 
 /////////////////////////////////////////////////////////////////////////////////
 // 9.圆形头像 组件
-export const CircleAvatar = ({
-  imageUrl,
-  widthC = 50,
-  heightC = 50,
-  event = () => {},
-}) => {
+export const CircleAvatar = ({ imageUrl, widthC = 50, heightC = 50, event = () => {} }) => {
   return (
     <View
       style={{
         width: widthC,
         height: heightC,
         borderRadius: 50,
-        overflow: "hidden",
+        overflow: 'hidden',
       }}
     >
-      <Image
-        style={{ width: "100%", height: "100%" }}
-        source={{ uri: imageUrl }}
-        onError={event}
-      />
+      <Image style={{ width: '100%', height: '100%' }} source={{ uri: imageUrl }} onError={event} />
     </View>
   );
 };
 
 /////////////////////////////////////////////////////////////////////////////////
 // 10.圆形头像 首字母
-export const CircleAvatarLetter = ({
-  letterStr,
-  widthC = 50,
-  heightC = 50,
-}) => {
+export const CircleAvatarLetter = ({ letterStr, widthC = 50, heightC = 50 }) => {
   return (
     <View
       style={{
         width: widthC,
         height: heightC,
         borderRadius: 50,
-        overflow: "hidden",
-        backgroundColor: "#171AFF",
-        alignItems: "center",
-        justifyContent: "center",
+        overflow: 'hidden',
+        backgroundColor: '#171AFF',
+        alignItems: 'center',
+        justifyContent: 'center',
       }}
     >
       <Text
         style={{
-          textAlign: "center",
-          color: "#fff",
+          textAlign: 'center',
+          color: '#fff',
           fontSize: 16,
-          fontWeight: "bold",
+          fontWeight: 'bold',
         }}
       >
         {letterStr.toUpperCase()}
@@ -590,12 +593,12 @@ export const CircleAvatarLetter = ({
 //11.loading Modal 弹框来着
 export const VerifyModal = ({
   isShow = true,
-  title = "",
+  title = '',
   isCancel = true,
   event = (inputText: string) => {},
   eventCancel = () => {},
 }) => {
-  const [inputText, setInputText] = useState("");
+  const [inputText, setInputText] = useState('');
   const { t } = useTranslation();
 
   return (
@@ -603,13 +606,13 @@ export const VerifyModal = ({
       <View
         style={{
           flex: 1,
-          justifyContent: "center",
-          backgroundColor: "rgba(0, 0, 0, 0.5)",
+          justifyContent: 'center',
+          backgroundColor: 'rgba(0, 0, 0, 0.5)',
         }}
       >
         <View
           style={{
-            backgroundColor: "#fff",
+            backgroundColor: '#fff',
             borderTopLeftRadius: 10,
             borderTopRightRadius: 10,
             borderRadius: 10,
@@ -618,10 +621,8 @@ export const VerifyModal = ({
             marginHorizontal: 20,
           }}
         >
-          <View style={{ flexDirection: "row" }}>
-            <Text style={{ fontSize: 16, fontWeight: "bold" }}>
-              {t("o_verify_password")}
-            </Text>
+          <View style={{ flexDirection: 'row' }}>
+            <Text style={{ fontSize: 16, fontWeight: 'bold' }}>{t('o_verify_password')}</Text>
             <View style={{ flex: 1 }} />
 
             <TouchableWithoutFeedback
@@ -630,14 +631,14 @@ export const VerifyModal = ({
               }}
             >
               <Image
-                source={require("../../image/metalet_close_big_icon.png")}
+                source={require('../../image/metalet_close_big_icon.png')}
                 style={{ width: 15, height: 15 }}
               />
             </TouchableWithoutFeedback>
           </View>
 
-          <Text style={{ marginTop: 20, color: "#666", fontSize: 14 }}>
-            {t("o_verify_password_notice")}
+          <Text style={{ marginTop: 20, color: '#666', fontSize: 14 }}>
+            {t('o_verify_password_notice')}
           </Text>
           {/* 
           <View
@@ -667,8 +668,8 @@ export const VerifyModal = ({
 
           <View
             style={{
-              justifyContent: "center",
-              alignItems: "center",
+              justifyContent: 'center',
+              alignItems: 'center',
               marginTop: 30,
             }}
           >
@@ -679,16 +680,16 @@ export const VerifyModal = ({
                   const passwordLocal = await storage.get(wallet_password_key);
                   // await AsyncStorageUtil.getItem(wallet_password_key);
                   // const isPassword = await verifyPassword(value);
-                  console.log("输入的密码：", passwordLocal);
+                  console.log('输入的密码：', passwordLocal);
                   if (passwordLocal == undefined) {
-                    navigate("SetPasswordPage", { type: "change" });
+                    navigate('SetPasswordPage', { type: 'change' });
                   }
                   if (passwordLocal == value) {
                     event(inputText);
                   } else {
-                    console.log("Password Error");
+                    console.log('Password Error');
                     eventCancel();
-                    ToastView({ text: "Password Error", type: "error" });
+                    ToastView({ text: 'Password Error', type: 'error' });
                     // Toast.show({
                     //   type: 'error',
                     //   text1: 'password error',
@@ -754,7 +755,7 @@ export const VerifyModal = ({
 // 12 显示二维码
 export const MyQrCode = ({ qrData, size }) => {
   return (
-    <View style={{ justifyContent: "center", alignItems: "center" }}>
+    <View style={{ justifyContent: 'center', alignItems: 'center' }}>
       <QRCode value={qrData} size={size} />
     </View>
   );
@@ -783,7 +784,7 @@ export const QRScanner = ({ handleScan }) => {
 
   async function getHasPermission() {
     const { status } = await Camera.requestCameraPermissionsAsync();
-    if (status === "granted") {
+    if (status === 'granted') {
       return true;
     } else {
       return false;
@@ -793,7 +794,7 @@ export const QRScanner = ({ handleScan }) => {
   const requestCameraPermission = async () => {
     // const { status } = await Camera.requestPermissionsAsync();
     // const { status } = await Camera.requestCameraPermissionsAsync();
-    console.log("status");
+    console.log('status');
 
     // if(status === "granted"){
     //   setHasPermission(true);
@@ -806,7 +807,7 @@ export const QRScanner = ({ handleScan }) => {
 
     const hasPer = await getHasPermission();
     if (hasPer && satrtScan == false) {
-      console.log("开始");
+      console.log('开始');
       setHasPermission(true);
       satrtScan = true;
       startScanning();
@@ -870,7 +871,7 @@ export const QRScanner = ({ handleScan }) => {
           // 扫描二维码时触发的回调函数
           onBarcodeScanned={scanned ? undefined : handleBarCodeScanned}
           barcodeScannerSettings={{
-            barcodeTypes: ["qr"],
+            barcodeTypes: ['qr'],
           }}
         />
       )}
@@ -883,9 +884,9 @@ export const Line = ({ top = 10 }) => {
   return (
     <View
       style={{
-        width: "100%",
+        width: '100%',
         height: 0.5,
-        backgroundColor: "rgba(191, 194, 204, 0.5)",
+        backgroundColor: 'rgba(191, 194, 204, 0.5)',
         marginTop: top,
       }}
     />
@@ -904,12 +905,12 @@ export const CloseView = ({ event }) => {
         style={{
           width: 40,
           height: 40,
-          alignItems: "flex-end",
-          justifyContent: "center",
+          alignItems: 'flex-end',
+          justifyContent: 'center',
         }}
       >
         <Image
-          source={require("../../image/metalet_close_big_icon.png")}
+          source={require('../../image/metalet_close_big_icon.png')}
           style={{ width: 15, height: 15 }}
         />
       </View>
@@ -918,7 +919,7 @@ export const CloseView = ({ event }) => {
 };
 
 // 16.base parent view
-export const BaseView = ({ hasTitle = true, titleText = "", ChildView }) => {
+export const BaseView = ({ hasTitle = true, titleText = '', ChildView }) => {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <View style={{ flex: 1 }}>
@@ -932,12 +933,115 @@ export const BaseView = ({ hasTitle = true, titleText = "", ChildView }) => {
 };
 
 //17.simple notice
-export const ToastView = ({ text, time = 2000, type = "info" }) => {
+export const ToastView = ({ text, time = 2000, type = 'info' }) => {
   Toast.show({
     type,
     text1: text,
     visibilityTime: time,
     autoHide: true,
-    position: "top",
+    position: 'top',
   });
+};
+
+// 18.圆形头像
+export const AvatarImageView: React.FC<AvatarImageViewProps> = ({ source, size = 80 }) => {
+  return (
+    <Image
+      source={source}
+      style={[{ width: size, height: size, borderRadius: size / 2, backgroundColor: 'white' }]}
+      resizeMode="cover"
+    />
+  );
+};
+
+type AvatarImageViewProps = {
+  source: ImageSourcePropType; // 可传 {uri: "..."} 或 require("...")
+  size?: number;
+};
+
+//19.正常弹框提示
+export const NormalAlertView = ({
+  title,
+  message,
+  onConfirm,
+  isShow = false,
+  onCancel = () => {
+    goBack();
+  },
+}: {
+  title: string;
+  message: string;
+  isShow?: boolean;
+  onConfirm?: () => void;
+  onCancel?: () => void;
+}) => {
+  const { t } = useTranslation();
+  return (
+    <Modal visible={isShow} transparent={true}>
+      <View
+        style={{
+          flex: 1,
+          justifyContent: 'center',
+          backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        }}
+      >
+        <View
+          style={{
+            backgroundColor: '#fff',
+            borderRadius: 10,
+            paddingHorizontal: 30,
+            paddingTop: 25,
+            marginHorizontal: 20,
+            paddingBottom: 15,
+          }}
+        >
+          <Text style={[metaStyles.largeDefaultLittleText, { textAlign: 'center' }]}>{title}</Text>
+
+          <Line />
+
+          <ScrollView>
+            <Text style={[metaStyles.defaultText, { marginTop: 30 }]}>{message}</Text>
+          </ScrollView>
+
+          {/* <RoundSimButton textColor="#fff" title={"OK"} event={()=>{
+            setIsShowBackUp(false)
+           }}/> */}
+
+          <View style={{ flexDirection: 'row', marginTop: 30 ,justifyContent:'space-around'}}>
+            <TouchableWithoutFeedback
+              onPress={async () => {
+                onCancel();
+              }}
+            >
+              <Text
+                style={[
+                  metaStyles.defaultText18,
+                  { textAlign: 'center' ,flex: 1 },
+                ]}
+              >
+                {t('c_cancel')}
+              </Text>
+            </TouchableWithoutFeedback>
+
+            <View style={{ flex: 1 }} />
+
+            <TouchableWithoutFeedback
+              onPress={async () => {
+                onConfirm();
+              }}
+            >
+              <Text
+                style={[
+                  metaStyles.defaultText18,
+                  { textAlign: 'center', color: themeColor ,flex: 1 },
+                ]}
+              >
+                {t('c_confirm')}
+              </Text>
+            </TouchableWithoutFeedback>
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
 };

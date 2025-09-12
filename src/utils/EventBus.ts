@@ -66,6 +66,14 @@ export const refreshMvcFtEvent = "refreshMvcFtEvent";
 export const refreshBtcFtEvent = "refreshBtcFtEvent";
 export const refreshHomeLoadingEvent = "refreshHomeLoadingEvent";
 
+
+
+
+export const loginSuccess_Bus="loginSuccess_Bus";
+export const logout_Bus="logout_Bus";
+
+
+
 //指定类型
 export class Mydata {
   data: string;

@@ -7,16 +7,11 @@ import {
   BackHandler,
   Platform,
   ImageBackground,
-} from "react-native";
-import React, { useCallback, useEffect, useState } from "react";
-import { navigate } from "../base/NavigationService";
-import {
-  grayNormalColor,
-  metaStyles,
-  showPayCode,
-  themeColor,
-} from "../constant/Constants";
-import { SafeAreaView } from "react-native-safe-area-context";
+} from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { goBack, navigate } from '../base/NavigationService';
+import { grayNormalColor, metaStyles, showPayCode, themeColor } from '../constant/Constants';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   CustomTabBar,
   GradientAvatar,
@@ -24,13 +19,13 @@ import {
   LoadingNoticeModal,
   RoundSimButtonFlee,
   ToastView,
-} from "../constant/Widget";
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
-import { NavigationContainer, useFocusEffect } from "@react-navigation/native";
-import AssetsPage from "./AssetsPage";
-import FtPage from "./FtPage";
-import NftPage from "./NftPage";
-import { useData } from "../hooks/MyProvider";
+} from '../constant/Widget';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import { NavigationContainer, useFocusEffect } from '@react-navigation/native';
+import AssetsPage from './AssetsPage';
+import FtPage from './FtPage';
+import NftPage from './NftPage';
+import { useData } from '../hooks/MyProvider';
 import {
   network_all,
   network_btc,
@@ -43,43 +38,43 @@ import {
   wallet_mode_hot,
   wallet_language_key,
   wallet_mode_observer,
-} from "../utils/AsyncStorageUtil";
-import { AddressType, Chain } from "@metalet/utxo-wallet-service";
-import { BtcWallet, MvcWallet } from "@metalet/utxo-wallet-service";
-import * as Clipboard from "expo-clipboard";
-import { eventBus, refreshHomeLoadingEvent } from "../utils/EventBus";
-import FtParentPage from "./nft/FtParentPage";
-import FtMvcPage from "./nft/FtMvcPage";
-import FtBtcPage from "./nft/FtBtcPage";
-import NftParentPage from "./nft/NftParentPage";
-import NftBtcPage from "./nft/NftBtcPage";
-import NftMvcPage from "./nft/NftMvcPage";
+} from '../utils/AsyncStorageUtil';
+import { AddressType, Chain } from '@metalet/utxo-wallet-service';
+import { BtcWallet, MvcWallet } from '@metalet/utxo-wallet-service';
+import * as Clipboard from 'expo-clipboard';
+import { eventBus, refreshHomeLoadingEvent } from '../utils/EventBus';
+import FtParentPage from './nft/FtParentPage';
+import FtMvcPage from './nft/FtMvcPage';
+import FtBtcPage from './nft/FtBtcPage';
+import NftParentPage from './nft/NftParentPage';
+import NftBtcPage from './nft/NftBtcPage';
+import NftMvcPage from './nft/NftMvcPage';
 import {
   getBtcWallet,
   getCurrentBtcWallet,
   getCurrentMvcWallet,
   sendHotBtcTest,
-} from "../wallet/wallet";
+} from '../wallet/wallet';
 
 import {
   getCurrentWalletAccount,
   getStorageCurrentWallet,
   getWalletMode,
   openBrowser,
-} from "../utils/WalletUtils";
-import { caculateMvcAndBtcAssert, getOneIcons } from "../utils/AssertUtils";
-import { ShowBalance } from "../api/type/Balance";
-import useWalletStore from "@/stores/useWalletStore";
-import useWalletManager from "@/hooks/useWalletManager";
-import useNetworkStore from "@/stores/useNetworkStore";
-import { fetchCheckUpgrade, fetchMrc20Price } from "@/api/metaletservice";
-import { UpdateData } from "@/api/type/Update";
-import Constants from "expo-constants";
-import Toast from "react-native-toast-message";
-import MetaIDPage from "./nft/MetaIDPage";
-import { BtcHotWallet } from "@metalet/utxo-wallet-sdk";
-import i18n from "@/language/i18n";
-import { useTranslation } from "react-i18next";
+} from '../utils/WalletUtils';
+import { caculateMvcAndBtcAssert, getOneIcons } from '../utils/AssertUtils';
+import { ShowBalance } from '../api/type/Balance';
+import useWalletStore from '@/stores/useWalletStore';
+import useWalletManager from '@/hooks/useWalletManager';
+import useNetworkStore from '@/stores/useNetworkStore';
+import { fetchCheckUpgrade, fetchMrc20Price } from '@/api/metaletservice';
+import { UpdateData } from '@/api/type/Update';
+import Constants from 'expo-constants';
+import Toast from 'react-native-toast-message';
+import MetaIDPage from './nft/MetaIDPage';
+import { BtcHotWallet } from '@metalet/utxo-wallet-sdk';
+import i18n from '@/language/i18n';
+import { useTranslation } from 'react-i18next';
 
 const storage = createStorage();
 
@@ -101,7 +96,7 @@ export default function HomePage({ navigation }) {
   //提示
   const [isShowNotice, setIsShowNotice] = useState(false);
   const [isShowLoading, setIsShowLoading] = useState(false);
-  const [noticeContent, setNoticeContent] = useState("Successful");
+  const [noticeContent, setNoticeContent] = useState('Successful');
 
   //复制地址
   const [isShowCopy, setIsShowCopy] = useState(false);
@@ -126,12 +121,12 @@ export default function HomePage({ navigation }) {
   const { needInitWallet, updateNeedInitWallet } = useData();
   const { walletLanguage, updateWalletLanguage } = useData();
   const [userAvater, setuserAvater] = useState<string[]>([]);
-  const [accountName, setaccountName] = useState("");
-  const [walletName, setWalletName] = useState("");
+  const [accountName, setaccountName] = useState('');
+  const [walletName, setWalletName] = useState('');
   // const { walletManager, getCurrentChainWallet } = useWalletManager();
 
   const [hasUpdate, setUpdate] = useState(false);
-  const [updateUrl, setUpdateUrl] = useState("");
+  const [updateUrl, setUpdateUrl] = useState('');
 
   const versionCode = Constants.expoConfig?.android.versionCode;
   const buildNumber = Constants.expoConfig?.ios.buildNumber;
@@ -146,11 +141,11 @@ export default function HomePage({ navigation }) {
     setIsShowLoading(true);
     initCurrentWallet().then(() => {
       setIsShowLoading(false);
-      checkUpgrade();
+      // checkUpgrade();
     });
 
     eventBus.subscribe(refreshHomeLoadingEvent, (message) => {
-      console.log("in eventBus", message);
+      console.log('in eventBus', message);
       setIsShowLoading(true);
       initCurrentWallet().then(() => {
         setIsShowLoading(false);
@@ -180,7 +175,7 @@ export default function HomePage({ navigation }) {
   }, [btcAddress]);
 
   useEffect(() => {
-    console.log("HomePage needRefreshHome ");
+    console.log('HomePage needRefreshHome ');
     getShowBalance();
   }, [needRefreshHome]);
 
@@ -190,10 +185,10 @@ export default function HomePage({ navigation }) {
   }, [needInitWallet]);
 
   useEffect(() => {
-    const unsubscribe = navigation.addListener("tabPress", (e) => {
+    const unsubscribe = navigation.addListener('tabPress', (e) => {
       // Prevent default behavior
       // e.preventDefault();
-      console.log("Home tab was pressed");
+      console.log('Home tab was pressed');
       getShowBalance();
     });
 
@@ -203,25 +198,22 @@ export default function HomePage({ navigation }) {
   useFocusEffect(
     React.useCallback(() => {
       // console.log("Home page is focused");
-      console.log("walletMid==", walletMode);
+      console.log('walletMid==', walletMode);
 
       // Add event listener for back button press
-      const backHandler = BackHandler.addEventListener(
-        "hardwareBackPress",
-        () => {
-          BackHandler.exitApp();
-          return true;
-        }
-      );
+      const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
+        BackHandler.exitApp();
+        return true;
+      });
       // Clean up the event listener when the screen is unfocused or component unmounts
       return () => backHandler.remove();
-    }, [])
+    }, []),
   );
 
   function ShowNotice(notice) {
     setIsShowCopy(false);
     Clipboard.setString(notice);
-    setNoticeContent("Copy Successful");
+    setNoticeContent('Copy Successful');
     setIsShowNotice(true);
     setTimeout(() => {
       setIsShowNotice(false);
@@ -230,8 +222,8 @@ export default function HomePage({ navigation }) {
 
   async function checkUpgrade() {
     //android 更新跟当前的应用的Code 保持一致即可
-    if (platformNow === "android") {
-      const check: UpdateData = await fetchCheckUpgrade("android");
+    if (platformNow === 'android') {
+      const check: UpdateData = await fetchCheckUpgrade('android');
       console.log(JSON.stringify(check));
       const codeVersion = check.data.version_code;
       // setUpdateUrl(check.data.url);
@@ -241,12 +233,12 @@ export default function HomePage({ navigation }) {
       }
     } else {
       // 36 codeVersion改为当前版本
-      const check: UpdateData = await fetchCheckUpgrade("ios");
+      const check: UpdateData = await fetchCheckUpgrade('ios');
       // console.log(JSON.stringify(check));
       const codeVersion = check.data.version_code;
       setUpdateUrl(check.data.url);
-      console.log("codeVersion", codeVersion);
-      console.log("buildNumber", buildNumber);
+      console.log('codeVersion', codeVersion);
+      console.log('buildNumber', buildNumber);
 
       if (codeVersion > parseFloat(buildNumber)) {
         setUpdate(true);
@@ -270,31 +262,27 @@ export default function HomePage({ navigation }) {
       nowBtcAddress = nowBtcWallet.getAddress();
     }
 
-    const sumBalance = await AsyncStorageUtil.getItemDefault(
-      nowBtcAddress,
-      "0.0"
-    );
+    const sumBalance = await AsyncStorageUtil.getItemDefault(nowBtcAddress, '0.0');
     // console.log("sumBalance-------------", sumBalance);
     updateCurrentSumBalance(sumBalance);
 
-    const showbalance: ShowBalance = await caculateMvcAndBtcAssert(
-      nowMvcAddress,
-      nowBtcAddress
-    );
+    const showbalance: ShowBalance = await caculateMvcAndBtcAssert(nowMvcAddress, nowBtcAddress);
     metaletWallet.currentMvcBalance = showbalance.spaceBalance;
     metaletWallet.currentBtcBalance = showbalance.btcBalance;
     metaletWallet.currentSumAssert = showbalance.sumAssert;
     metaletWallet.currentBtcAssert = showbalance.btcAssert;
     metaletWallet.currentSpaceAssert = showbalance.spaceAssert;
+    metaletWallet.currentBtcNa = showbalance.btcNa;
+    metaletWallet.currentBtcSafeBalance = showbalance.btcSafeBalance;
 
     // console.log("metaletWallet 余额刷新 ", metaletWallet.currentMvcBalance);
     updateSpaceBalance(showbalance.spaceBalance);
     updateSetBtcBalance(showbalance.btcBalance);
 
-    if (sumBalance == "0.0") {
+    if (sumBalance == '0.0') {
       updateCurrentSumBalance(showbalance.sumAssert);
     }
-    
+
     AsyncStorageUtil.setItem(nowBtcAddress, showbalance.sumAssert);
     updateMetaletWallet(metaletWallet);
   };
@@ -319,9 +307,9 @@ export default function HomePage({ navigation }) {
         publicKey: publicKey,
         addressType: nowWallet.addressType,
       });
-      console.log("进入观察者钱包模式------------");
+      console.log('进入观察者钱包模式------------');
 
-      console.log("HotWallet Address :" + hotBtcWallet.getAddress());
+      console.log('HotWallet Address :' + hotBtcWallet.getAddress());
       metaletWallet.currentBtcColdWallet = hotBtcWallet;
       updateMetaletWallet(metaletWallet);
 
@@ -351,13 +339,9 @@ export default function HomePage({ navigation }) {
       updateMyWallet(nowWallet);
       const btcTaprootWallet = await getBtcWallet(AddressType.Taproot);
       setTaprootAddress(btcTaprootWallet.getAddress());
-      const btcNativeSegwitWallet = await getBtcWallet(
-        AddressType.NativeSegwit
-      );
+      const btcNativeSegwitWallet = await getBtcWallet(AddressType.NativeSegwit);
       setNativeSegwitAddress(btcNativeSegwitWallet.getAddress());
-      const btcNestedSegwitWallet = await getBtcWallet(
-        AddressType.NestedSegwit
-      );
+      const btcNestedSegwitWallet = await getBtcWallet(AddressType.NestedSegwit);
       setNestedSegwitAddress(btcNestedSegwitWallet.getAddress());
       const btcLegacyWallet = await getBtcWallet(AddressType.Legacy);
       setLegacyAddress(btcLegacyWallet.getAddress());
@@ -402,10 +386,7 @@ export default function HomePage({ navigation }) {
 
   const changeLanguage = async () => {
     // const newLanguage = i18n.language === 'en' ? 'zh' : 'en';
-    const newLanguage = await AsyncStorageUtil.getItemDefault(
-      wallet_language_key,
-      "en"
-    );
+    const newLanguage = await AsyncStorageUtil.getItemDefault(wallet_language_key, 'en');
     i18n.changeLanguage(newLanguage); // 切换语言
     updateWalletLanguage(newLanguage);
   };
@@ -440,13 +421,13 @@ export default function HomePage({ navigation }) {
         <View
           style={{
             flex: 1,
-            justifyContent: "center",
-            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            justifyContent: 'center',
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
           }}
         >
           <View
             style={{
-              backgroundColor: "#fff",
+              backgroundColor: '#fff',
               borderRadius: 10,
               paddingHorizontal: 30,
               marginHorizontal: 25,
@@ -456,8 +437,8 @@ export default function HomePage({ navigation }) {
           >
             <View
               style={{
-                justifyContent: "center",
-                alignItems: "center",
+                justifyContent: 'center',
+                alignItems: 'center',
               }}
             >
               {/* <Image
@@ -467,12 +448,12 @@ export default function HomePage({ navigation }) {
 
               <Text
                 style={{
-                  color: "#333",
-                  textAlign: "center",
+                  color: '#333',
+                  textAlign: 'center',
                   lineHeight: 20,
                   marginTop: 20,
                   fontSize: 18,
-                  fontWeight: "bold",
+                  fontWeight: 'bold',
                 }}
               >
                 New version
@@ -481,29 +462,28 @@ export default function HomePage({ navigation }) {
 
             <View
               style={{
-                flexDirection: "row",
+                flexDirection: 'row',
                 marginTop: 10,
               }}
             >
-              <Text style={{ color: "#333", fontSize: 14 }}>
-                New version available. Would you like to download the update
-                now?
+              <Text style={{ color: '#333', fontSize: 14 }}>
+                New version available. Would you like to download the update now?
               </Text>
             </View>
 
             <View
               style={{
-                flexDirection: "row",
+                flexDirection: 'row',
                 marginTop: 40,
-                justifyContent: "space-between",
+                justifyContent: 'space-between',
               }}
             >
               <RoundSimButtonFlee
-                title={"Cancel"}
+                title={'Cancel'}
                 style={{
                   borderRadius: 10,
                   height: 40,
-                  width: "45%",
+                  width: '45%',
                   borderWidth: 1,
                   borderColor: themeColor,
                 }}
@@ -515,8 +495,8 @@ export default function HomePage({ navigation }) {
               />
 
               <RoundSimButtonFlee
-                title={"Confirm"}
-                style={{ borderRadius: 10, height: 40, width: "45%" }}
+                title={'Confirm'}
+                style={{ borderRadius: 10, height: 40, width: '45%' }}
                 textColor="#fff"
                 event={() => {
                   setUpdate(false);
@@ -531,9 +511,9 @@ export default function HomePage({ navigation }) {
       <View
         style={{
           flex: 1,
-          width: "100%",
-          height: "100%",
-          backgroundColor: "#fff",
+          width: '100%',
+          height: '100%',
+          backgroundColor: '#fff',
         }}
       >
         <LoadingModal
@@ -550,13 +530,13 @@ export default function HomePage({ navigation }) {
           <View
             style={{
               flex: 1,
-              justifyContent: "flex-end",
-              backgroundColor: "rgba(0, 0, 0, 0.5)",
+              justifyContent: 'flex-end',
+              backgroundColor: 'rgba(0, 0, 0, 0.5)',
             }}
           >
             <View
               style={{
-                backgroundColor: "#fff",
+                backgroundColor: '#fff',
                 borderTopRightRadius: 10,
                 borderTopLeftRadius: 10,
 
@@ -568,16 +548,16 @@ export default function HomePage({ navigation }) {
             >
               <View
                 style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "center",
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                 }}
               >
                 <Text
                   style={{
                     fontSize: 16,
-                    fontWeight: "bold",
-                    textAlign: "center",
+                    fontWeight: 'bold',
+                    textAlign: 'center',
                     flex: 1,
                   }}
                 >
@@ -590,7 +570,7 @@ export default function HomePage({ navigation }) {
                   }}
                 >
                   <Image
-                    source={require("../../image/metalet_close_big_icon.png")}
+                    source={require('../../image/metalet_close_big_icon.png')}
                     style={{ width: 15, height: 15 }}
                   />
                 </TouchableWithoutFeedback>
@@ -599,38 +579,36 @@ export default function HomePage({ navigation }) {
               {/* btc Legacy */}
               <View
                 style={{
-                  flexDirection: "row",
+                  flexDirection: 'row',
                   marginTop: 20,
                   marginHorizontal: 10,
-                  alignItems: "center",
+                  alignItems: 'center',
                 }}
               >
                 <Image
-                  source={require("../../image/logo_btc.png")}
+                  source={require('../../image/logo_btc.png')}
                   style={{ width: 35, height: 35, marginLeft: 20 }}
                 />
 
                 <View style={{ marginLeft: 10, flex: 1 }}>
-                  <View style={{ flexDirection: "row" }}>
-                    <Text style={{ fontSize: 14, fontWeight: "bold" }}>
-                      Bitcoin
-                    </Text>
+                  <View style={{ flexDirection: 'row' }}>
+                    <Text style={{ fontSize: 14, fontWeight: 'bold' }}>Bitcoin</Text>
                     <View
                       style={{
-                        flexDirection: "row",
+                        flexDirection: 'row',
                         marginLeft: 5,
-                        backgroundColor: "#F5F7F9",
+                        backgroundColor: '#F5F7F9',
                         paddingHorizontal: 5,
-                        alignItems: "center",
-                        justifyContent: "center",
+                        alignItems: 'center',
+                        justifyContent: 'center',
                         borderRadius: 5,
                       }}
                     >
                       <Text
                         style={{
-                          color: "#666",
+                          color: '#666',
                           fontSize: 10,
-                          textAlign: "center",
+                          textAlign: 'center',
                         }}
                       >
                         Legacy
@@ -638,7 +616,7 @@ export default function HomePage({ navigation }) {
                     </View>
                   </View>
                   <Text
-                    style={{ marginTop: 5, fontSize: 10, color: "#666" }}
+                    style={{ marginTop: 5, fontSize: 10, color: '#666' }}
                     numberOfLines={1}
                     ellipsizeMode="tail"
                   >
@@ -652,7 +630,7 @@ export default function HomePage({ navigation }) {
                   }}
                 >
                   <Image
-                    source={require("../../image/meta_copy_icon.png")}
+                    source={require('../../image/meta_copy_icon.png')}
                     style={{ width: 20, height: 20, marginRight: 10 }}
                   />
                 </TouchableWithoutFeedback>
@@ -661,38 +639,36 @@ export default function HomePage({ navigation }) {
               {/* btc nested segwit */}
               <View
                 style={{
-                  flexDirection: "row",
+                  flexDirection: 'row',
                   marginTop: 20,
                   marginHorizontal: 10,
-                  alignItems: "center",
+                  alignItems: 'center',
                 }}
               >
                 <Image
-                  source={require("../../image/logo_btc.png")}
+                  source={require('../../image/logo_btc.png')}
                   style={{ width: 35, height: 35, marginLeft: 20 }}
                 />
 
                 <View style={{ marginLeft: 10, flex: 1 }}>
-                  <View style={{ flexDirection: "row" }}>
-                    <Text style={{ fontSize: 14, fontWeight: "bold" }}>
-                      Bitcoin
-                    </Text>
+                  <View style={{ flexDirection: 'row' }}>
+                    <Text style={{ fontSize: 14, fontWeight: 'bold' }}>Bitcoin</Text>
                     <View
                       style={{
-                        flexDirection: "row",
+                        flexDirection: 'row',
                         marginLeft: 5,
-                        backgroundColor: "#F5F7F9",
+                        backgroundColor: '#F5F7F9',
                         paddingHorizontal: 5,
-                        alignItems: "center",
-                        justifyContent: "center",
+                        alignItems: 'center',
+                        justifyContent: 'center',
                         borderRadius: 5,
                       }}
                     >
                       <Text
                         style={{
-                          color: "#666",
+                          color: '#666',
                           fontSize: 10,
-                          textAlign: "center",
+                          textAlign: 'center',
                         }}
                       >
                         Nested SegWit
@@ -700,7 +676,7 @@ export default function HomePage({ navigation }) {
                     </View>
                   </View>
                   <Text
-                    style={{ marginTop: 5, fontSize: 10, color: "#666" }}
+                    style={{ marginTop: 5, fontSize: 10, color: '#666' }}
                     numberOfLines={1}
                     ellipsizeMode="tail"
                   >
@@ -714,7 +690,7 @@ export default function HomePage({ navigation }) {
                   }}
                 >
                   <Image
-                    source={require("../../image/meta_copy_icon.png")}
+                    source={require('../../image/meta_copy_icon.png')}
                     style={{ width: 20, height: 20, marginRight: 10 }}
                   />
                 </TouchableWithoutFeedback>
@@ -723,38 +699,36 @@ export default function HomePage({ navigation }) {
               {/* native segwit */}
               <View
                 style={{
-                  flexDirection: "row",
+                  flexDirection: 'row',
                   marginTop: 20,
                   marginHorizontal: 10,
-                  alignItems: "center",
+                  alignItems: 'center',
                 }}
               >
                 <Image
-                  source={require("../../image/logo_btc.png")}
+                  source={require('../../image/logo_btc.png')}
                   style={{ width: 35, height: 35, marginLeft: 20 }}
                 />
 
                 <View style={{ marginLeft: 10, flex: 1 }}>
-                  <View style={{ flexDirection: "row" }}>
-                    <Text style={{ fontSize: 14, fontWeight: "bold" }}>
-                      Bitcoin
-                    </Text>
+                  <View style={{ flexDirection: 'row' }}>
+                    <Text style={{ fontSize: 14, fontWeight: 'bold' }}>Bitcoin</Text>
                     <View
                       style={{
-                        flexDirection: "row",
+                        flexDirection: 'row',
                         marginLeft: 5,
-                        backgroundColor: "#F5F7F9",
+                        backgroundColor: '#F5F7F9',
                         paddingHorizontal: 5,
-                        alignItems: "center",
-                        justifyContent: "center",
+                        alignItems: 'center',
+                        justifyContent: 'center',
                         borderRadius: 5,
                       }}
                     >
                       <Text
                         style={{
-                          color: "#666",
+                          color: '#666',
                           fontSize: 10,
-                          textAlign: "center",
+                          textAlign: 'center',
                         }}
                       >
                         Native SegWit
@@ -762,7 +736,7 @@ export default function HomePage({ navigation }) {
                     </View>
                   </View>
                   <Text
-                    style={{ marginTop: 5, fontSize: 10, color: "#666" }}
+                    style={{ marginTop: 5, fontSize: 10, color: '#666' }}
                     numberOfLines={1}
                     ellipsizeMode="tail"
                   >
@@ -776,7 +750,7 @@ export default function HomePage({ navigation }) {
                   }}
                 >
                   <Image
-                    source={require("../../image/meta_copy_icon.png")}
+                    source={require('../../image/meta_copy_icon.png')}
                     style={{ width: 20, height: 20, marginRight: 10 }}
                   />
                 </TouchableWithoutFeedback>
@@ -784,38 +758,36 @@ export default function HomePage({ navigation }) {
               {/* taproot */}
               <View
                 style={{
-                  flexDirection: "row",
+                  flexDirection: 'row',
                   marginTop: 20,
                   marginHorizontal: 10,
-                  alignItems: "center",
+                  alignItems: 'center',
                 }}
               >
                 <Image
-                  source={require("../../image/logo_btc.png")}
+                  source={require('../../image/logo_btc.png')}
                   style={{ width: 35, height: 35, marginLeft: 20 }}
                 />
 
                 <View style={{ marginLeft: 10, flex: 1 }}>
-                  <View style={{ flexDirection: "row" }}>
-                    <Text style={{ fontSize: 14, fontWeight: "bold" }}>
-                      Bitcoin
-                    </Text>
+                  <View style={{ flexDirection: 'row' }}>
+                    <Text style={{ fontSize: 14, fontWeight: 'bold' }}>Bitcoin</Text>
                     <View
                       style={{
-                        flexDirection: "row",
+                        flexDirection: 'row',
                         marginLeft: 5,
-                        backgroundColor: "#F5F7F9",
+                        backgroundColor: '#F5F7F9',
                         paddingHorizontal: 5,
-                        alignItems: "center",
-                        justifyContent: "center",
+                        alignItems: 'center',
+                        justifyContent: 'center',
                         borderRadius: 5,
                       }}
                     >
                       <Text
                         style={{
-                          color: "#666",
+                          color: '#666',
                           fontSize: 10,
-                          textAlign: "center",
+                          textAlign: 'center',
                         }}
                       >
                         Taproot
@@ -823,7 +795,7 @@ export default function HomePage({ navigation }) {
                     </View>
                   </View>
                   <Text
-                    style={{ marginTop: 5, fontSize: 10, color: "#666" }}
+                    style={{ marginTop: 5, fontSize: 10, color: '#666' }}
                     numberOfLines={1}
                     ellipsizeMode="tail"
                   >
@@ -842,7 +814,7 @@ export default function HomePage({ navigation }) {
                   }}
                 >
                   <Image
-                    source={require("../../image/meta_copy_icon.png")}
+                    source={require('../../image/meta_copy_icon.png')}
                     style={{ width: 20, height: 20, marginRight: 10 }}
                   />
                 </TouchableWithoutFeedback>
@@ -851,38 +823,36 @@ export default function HomePage({ navigation }) {
               {/* sameAsMvc */}
               <View
                 style={{
-                  flexDirection: "row",
+                  flexDirection: 'row',
                   marginTop: 20,
                   marginHorizontal: 10,
-                  alignItems: "center",
+                  alignItems: 'center',
                 }}
               >
                 <Image
-                  source={require("../../image/logo_btc.png")}
+                  source={require('../../image/logo_btc.png')}
                   style={{ width: 35, height: 35, marginLeft: 20 }}
                 />
 
                 <View style={{ marginLeft: 10, flex: 1 }}>
-                  <View style={{ flexDirection: "row" }}>
-                    <Text style={{ fontSize: 14, fontWeight: "bold" }}>
-                      Bitcoin
-                    </Text>
+                  <View style={{ flexDirection: 'row' }}>
+                    <Text style={{ fontSize: 14, fontWeight: 'bold' }}>Bitcoin</Text>
                     <View
                       style={{
-                        flexDirection: "row",
+                        flexDirection: 'row',
                         marginLeft: 5,
-                        backgroundColor: "#F5F7F9",
+                        backgroundColor: '#F5F7F9',
                         paddingHorizontal: 5,
-                        alignItems: "center",
-                        justifyContent: "center",
+                        alignItems: 'center',
+                        justifyContent: 'center',
                         borderRadius: 5,
                       }}
                     >
                       <Text
                         style={{
-                          color: "#666",
+                          color: '#666',
                           fontSize: 10,
-                          textAlign: "center",
+                          textAlign: 'center',
                         }}
                       >
                         Default
@@ -890,7 +860,7 @@ export default function HomePage({ navigation }) {
                     </View>
                   </View>
                   <Text
-                    style={{ marginTop: 5, fontSize: 10, color: "#666" }}
+                    style={{ marginTop: 5, fontSize: 10, color: '#666' }}
                     numberOfLines={1}
                     ellipsizeMode="tail"
                   >
@@ -904,7 +874,7 @@ export default function HomePage({ navigation }) {
                   }}
                 >
                   <Image
-                    source={require("../../image/meta_copy_icon.png")}
+                    source={require('../../image/meta_copy_icon.png')}
                     style={{ width: 20, height: 20, marginRight: 10 }}
                   />
                 </TouchableWithoutFeedback>
@@ -913,38 +883,36 @@ export default function HomePage({ navigation }) {
               {/* mvc */}
               <View
                 style={{
-                  flexDirection: "row",
+                  flexDirection: 'row',
                   marginTop: 20,
                   marginHorizontal: 10,
-                  alignItems: "center",
+                  alignItems: 'center',
                 }}
               >
                 <Image
-                  source={require("../../image/logo_space.png")}
+                  source={require('../../image/logo_space.png')}
                   style={{ width: 35, height: 35, marginLeft: 20 }}
                 />
 
                 <View style={{ marginLeft: 10, flex: 1 }}>
-                  <View style={{ flexDirection: "row" }}>
-                    <Text style={{ fontSize: 14, fontWeight: "bold" }}>
-                      MVC
-                    </Text>
+                  <View style={{ flexDirection: 'row' }}>
+                    <Text style={{ fontSize: 14, fontWeight: 'bold' }}>MVC</Text>
                     <View
                       style={{
-                        flexDirection: "row",
+                        flexDirection: 'row',
                         marginLeft: 5,
-                        backgroundColor: "#F5F7F9",
+                        backgroundColor: '#F5F7F9',
                         paddingHorizontal: 5,
-                        alignItems: "center",
-                        justifyContent: "center",
+                        alignItems: 'center',
+                        justifyContent: 'center',
                         borderRadius: 5,
                       }}
                     >
                       <Text
                         style={{
-                          color: "#666",
+                          color: '#666',
                           fontSize: 10,
-                          textAlign: "center",
+                          textAlign: 'center',
                         }}
                       >
                         MVC
@@ -952,7 +920,7 @@ export default function HomePage({ navigation }) {
                     </View>
                   </View>
                   <Text
-                    style={{ marginTop: 5, fontSize: 10, color: "#666" }}
+                    style={{ marginTop: 5, fontSize: 10, color: '#666' }}
                     numberOfLines={1}
                     ellipsizeMode="tail"
                   >
@@ -966,7 +934,7 @@ export default function HomePage({ navigation }) {
                   }}
                 >
                   <Image
-                    source={require("../../image/meta_copy_icon.png")}
+                    source={require('../../image/meta_copy_icon.png')}
                     style={{ width: 20, height: 20, marginRight: 10 }}
                   />
                 </TouchableWithoutFeedback>
@@ -978,39 +946,40 @@ export default function HomePage({ navigation }) {
         </Modal>
 
         {/* 中部 */}
-        <View
-          style={[
-            metaStyles.rowMarginContainer,
-            { height: 45, alignItems: "center" },
-          ]}
-        >
-          <Image
-            source={require("../../assets/icon.png")}
-            style={{ width: 44, height: 44 }}
-          />
+        <View style={[metaStyles.rowMarginContainer, { height: 45, alignItems: 'center' }]}>
+          <TouchableWithoutFeedback
+            onPress={() => {
+              goBack();
+            }}
+          >
+            <Image
+              source={require('../../image/meta_back_icon.png')}
+              style={{ width: 22, height: 22 }}
+            />
+          </TouchableWithoutFeedback>
           <View style={{ flex: 1 }} />
-          {network == "testnet" && (
+          {network == 'testnet' && (
             <View
               style={{
-                flexDirection: "row",
-                backgroundColor: "#F3F3FF",
+                flexDirection: 'row',
+                backgroundColor: '#F3F3FF',
                 borderRadius: 5,
                 paddingHorizontal: 5,
                 paddingVertical: 5,
-                alignItems: "center",
-                justifyContent: "center",
+                alignItems: 'center',
+                justifyContent: 'center',
                 marginRight: 10,
               }}
             >
               <Image
-                source={require("../../image/net_icon.png")}
+                source={require('../../image/net_icon.png')}
                 style={{ width: 15, height: 15 }}
               />
 
               <Text
                 style={{
                   color: themeColor,
-                  textAlign: "center",
+                  textAlign: 'center',
                   marginLeft: 5,
                   fontSize: 12,
                 }}
@@ -1023,25 +992,25 @@ export default function HomePage({ navigation }) {
           {walletMode == wallet_mode_observer && (
             <View
               style={{
-                flexDirection: "row",
-                backgroundColor: "#F3F3FF",
+                flexDirection: 'row',
+                backgroundColor: '#F3F3FF',
                 borderRadius: 5,
                 paddingHorizontal: 5,
                 paddingVertical: 5,
-                alignItems: "center",
-                justifyContent: "center",
+                alignItems: 'center',
+                justifyContent: 'center',
                 marginRight: 10,
               }}
             >
               <Text
                 style={{
                   color: grayNormalColor,
-                  textAlign: "center",
+                  textAlign: 'center',
                   marginLeft: 5,
                   fontSize: 12,
                 }}
               >
-                {t("s_cold_observer_wallet_mode")}
+                {t('s_cold_observer_wallet_mode')}
               </Text>
             </View>
           )}
@@ -1050,11 +1019,11 @@ export default function HomePage({ navigation }) {
             (netWork == network_all && (
               <TouchableWithoutFeedback
                 onPress={() => {
-                  navigate("NetWorkPage");
+                  navigate('NetWorkPage');
                 }}
               >
                 <Image
-                  source={require("../../image/metalet_network_all_icon.png")}
+                  source={require('../../image/metalet_network_all_icon.png')}
                   style={{ width: 24, height: 24 }}
                 />
               </TouchableWithoutFeedback>
@@ -1063,11 +1032,11 @@ export default function HomePage({ navigation }) {
           {netWork == network_btc && (
             <TouchableWithoutFeedback
               onPress={() => {
-                navigate("NetWorkPage");
+                navigate('NetWorkPage');
               }}
             >
               <Image
-                source={require("../../image/meta_btc_icon.png")}
+                source={require('../../image/meta_btc_icon.png')}
                 style={{ width: 24, height: 24 }}
               />
             </TouchableWithoutFeedback>
@@ -1076,17 +1045,17 @@ export default function HomePage({ navigation }) {
           {netWork == network_mvc && (
             <TouchableWithoutFeedback
               onPress={() => {
-                navigate("NetWorkPage");
+                navigate('NetWorkPage');
               }}
             >
               <Image
-                source={require("../../image/logo_space.png")}
+                source={require('../../image/logo_space.png')}
                 style={{ width: 24, height: 24 }}
               />
             </TouchableWithoutFeedback>
           )}
           <Image
-            source={require("../../image/meta_last_icon.png")}
+            source={require('../../image/meta_last_icon.png')}
             style={{ width: 8, height: 6, marginLeft: 5 }}
           />
 
@@ -1095,42 +1064,39 @@ export default function HomePage({ navigation }) {
         </View>
 
         <View style={[metaStyles.varContainer, { marginHorizontal: 30 }]}>
-          <View style={[metaStyles.rowContainer, { alignItems: "center" }]}>
+          <View style={[metaStyles.rowContainer, { alignItems: 'center' }]}>
             <GradientAvatar isRand={false} defaultAvatarColor={userAvater} />
             <View style={{ marginLeft: 10 }}>
               <View style={[metaStyles.rowCenterContainer, { height: 20 }]}>
                 <TouchableWithoutFeedback
                   onPress={() => {
-                    navigate("WalletsPage");
+                    navigate('WalletsPage');
                   }}
                 >
-                  <View style={{ flexDirection: "row", alignItems: "center" }}>
-                    <Text style={metaStyles.grayTextdefault66}>
-                      {walletName}-
-                    </Text>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <Text style={metaStyles.grayTextdefault66}>{walletName}-</Text>
                     <Text style={metaStyles.defaultText}>{accountName}</Text>
                   </View>
                 </TouchableWithoutFeedback>
 
                 <Image
-                  source={require("../../image/meta_last_icon.png")}
+                  source={require('../../image/meta_last_icon.png')}
                   style={{ width: 8, height: 6, marginLeft: 5 }}
                 />
                 <TouchableWithoutFeedback
                   onPress={() => {
-                    if (metaletWallet.currentMvcWallet != null)
-                      setIsShowCopy(true);
+                    if (metaletWallet.currentMvcWallet != null) setIsShowCopy(true);
                   }}
                 >
                   <Image
-                    source={require("../../image/meta_copy_icon.png")}
+                    source={require('../../image/meta_copy_icon.png')}
                     style={{ width: 14, height: 14, marginLeft: 10 }}
                   />
                 </TouchableWithoutFeedback>
               </View>
 
               <Text style={[metaStyles.bigLargeDefaultText, { marginTop: 3 }]}>
-                {"$ " + currentSumBalance}
+                {'$ ' + currentSumBalance}
               </Text>
             </View>
 
@@ -1143,8 +1109,8 @@ export default function HomePage({ navigation }) {
               {
                 justifyContent:
                   isShowPay != showPayCode || walletMode == wallet_mode_observer
-                    ? "space-around"
-                    : "space-between",
+                    ? 'space-around'
+                    : 'space-between',
                 marginTop: 10,
               },
             ]}
@@ -1162,25 +1128,25 @@ export default function HomePage({ navigation }) {
                 // });
 
                 if (walletMode == wallet_mode_observer) {
-                  ToastView({ text: "come soon", type: "info" });
+                  ToastView({ text: 'come soon', type: 'info' });
                   return;
                 }
                 if (netWork == network_mvc) {
-                  navigate("SendSpacePage");
+                  navigate('SendSpacePage');
                 } else if (netWork == network_btc) {
-                  navigate("SendBtcPage");
+                  navigate('SendBtcPage');
                 } else if (netWork == network_all) {
-                  navigate("SendSelectAssertPage");
+                  navigate('SendSelectAssertPage');
                 }
               }}
             >
-              <View style={{ marginTop: 20, alignItems: "center" }}>
+              <View style={{ marginTop: 20, alignItems: 'center' }}>
                 <Image
-                  source={require("../../image/meta_home_send_icon.png")}
+                  source={require('../../image/meta_home_send_icon.png')}
                   style={{ width: 40, height: 40 }}
                 />
                 <Text style={[{ marginTop: 10 }, metaStyles.smallDefaultText]}>
-                  {t("h_send")}
+                  {t('h_send')}
                   {/* {t('welcome')} */}
                 </Text>
               </View>
@@ -1190,21 +1156,21 @@ export default function HomePage({ navigation }) {
               onPress={() => {
                 // changeLanguage()
                 if (netWork == network_mvc) {
-                  navigate("ReceivePage", { myCoinType: "SPACE" });
+                  navigate('ReceivePage', { myCoinType: 'SPACE' });
                 } else if (netWork == network_btc) {
-                  navigate("ReceivePage", { myCoinType: "BTC" });
+                  navigate('ReceivePage', { myCoinType: 'BTC' });
                 } else if (netWork == network_all) {
-                  navigate("SelectReceivePage");
+                  navigate('SelectReceivePage');
                 }
               }}
             >
-              <View style={{ marginTop: 20, alignItems: "center" }}>
+              <View style={{ marginTop: 20, alignItems: 'center' }}>
                 <Image
-                  source={require("../../image/meta_home_receive_icon.png")}
+                  source={require('../../image/meta_home_receive_icon.png')}
                   style={{ width: 40, height: 40 }}
                 />
                 <Text style={[{ marginTop: 10 }, metaStyles.smallDefaultText]}>
-                  {t("h_receive")}
+                  {t('h_receive')}
                 </Text>
               </View>
             </TouchableWithoutFeedback>
@@ -1232,23 +1198,21 @@ export default function HomePage({ navigation }) {
                     // updateAccountIndex(1);
                     // AsyncStorageUtil.setItem("account_select", 0);
 
-                    navigate("WebsPage", {
-                      url: "https://app.orders.exchange/",
+                    navigate('WebsPage', {
+                      url: 'https://app.orders.exchange/',
                     });
 
                     // navigate("DiscoverPage");
                     // navigate("WebPageTest");
                   }}
                 >
-                  <View style={{ marginTop: 20, alignItems: "center" }}>
+                  <View style={{ marginTop: 20, alignItems: 'center' }}>
                     <Image
-                      source={require("../../image/meta_home_swap_icon.png")}
+                      source={require('../../image/meta_home_swap_icon.png')}
                       style={{ width: 40, height: 40 }}
                     />
-                    <Text
-                      style={[{ marginTop: 10 }, metaStyles.smallDefaultText]}
-                    >
-                      {t("h_swap")}
+                    <Text style={[{ marginTop: 10 }, metaStyles.smallDefaultText]}>
+                      {t('h_swap')}
                     </Text>
                   </View>
                 </TouchableWithoutFeedback>
@@ -1260,23 +1224,21 @@ export default function HomePage({ navigation }) {
                   onPress={async () => {
                     // navigate("DiscoverPage");
 
-                    navigate("WebsPage", {
+                    navigate('WebsPage', {
                       // url: "https://octopus.space/",
-                      url: "https://octopus.space/#/wrapping",
+                      url: 'https://octopus.space/#/wrapping',
                     });
                     // navigate("WebPageTest");
                     // navigate("WebPage");
                   }}
                 >
-                  <View style={{ marginTop: 20, alignItems: "center" }}>
+                  <View style={{ marginTop: 20, alignItems: 'center' }}>
                     <Image
-                      source={require("../../image/meta_home_bridge_icon.png")}
+                      source={require('../../image/meta_home_bridge_icon.png')}
                       style={{ width: 40, height: 40 }}
                     />
-                    <Text
-                      style={[{ marginTop: 10 }, metaStyles.smallDefaultText]}
-                    >
-                      {t("h_bridge")}
+                    <Text style={[{ marginTop: 10 }, metaStyles.smallDefaultText]}>
+                      {t('h_bridge')}
                     </Text>
                   </View>
                 </TouchableWithoutFeedback>
@@ -1321,17 +1283,9 @@ function MyTabs() {
       // }}
       // style={{ flex: 1, marginBottom: 20,marginTop: 10 }}
     >
-      <TabsTop.Screen
-        name="Assets"
-        options={{ title: "Assets" }}
-        component={AssetsPage}
-      />
-      <TabsTop.Screen name="FT" options={{ title: "FTs" }} component={FtPage} />
-      <TabsTop.Screen
-        name="NFT"
-        options={{ title: "NFTs" }}
-        component={NftPage}
-      />
+      <TabsTop.Screen name="Assets" options={{ title: 'Assets' }} component={AssetsPage} />
+      <TabsTop.Screen name="FT" options={{ title: 'FTs' }} component={FtPage} />
+      <TabsTop.Screen name="NFT" options={{ title: 'NFTs' }} component={NftPage} />
     </TabsTop.Navigator>
   );
 }
@@ -1343,28 +1297,12 @@ function MyTabs01() {
       tabBar={(props) => <CustomTabBar {...props} />}
       style={{ flex: 1, marginBottom: 20, marginTop: 20 }}
     >
-      <TabsTop.Screen
-        name="Crypto"
-        options={{ title: "Crypto" }}
-        component={AssetsPage}
-      />
+      <TabsTop.Screen name="Crypto" options={{ title: 'Crypto' }} component={AssetsPage} />
 
-      <TabsTop.Screen
-        name="FT1"
-        options={{ title: "FTs" }}
-        component={FtParentPage}
-      />
-      <TabsTop.Screen
-        name="NFT1"
-        options={{ title: "NFTs" }}
-        component={NftParentPage}
-      />
+      <TabsTop.Screen name="FT1" options={{ title: 'FTs' }} component={FtParentPage} />
+      <TabsTop.Screen name="NFT1" options={{ title: 'NFTs' }} component={NftParentPage} />
 
-      <TabsTop.Screen
-        name="MetaID1"
-        options={{ title: "PIN" }}
-        component={MetaIDPage}
-      />
+      <TabsTop.Screen name="MetaID1" options={{ title: 'PIN' }} component={MetaIDPage} />
     </TabsTop.Navigator>
   );
 }
@@ -1376,27 +1314,11 @@ function MyTabs02() {
       tabBar={(props) => <CustomTabBar {...props} />}
       style={{ flex: 1, marginBottom: 20, marginTop: 20 }}
     >
-      <TabsTop.Screen
-        name="Crypto"
-        options={{ title: "Crypto" }}
-        component={AssetsPage}
-      />
+      <TabsTop.Screen name="Crypto" options={{ title: 'Crypto' }} component={AssetsPage} />
 
-      <TabsTop.Screen
-        name="FT2"
-        options={{ title: "FTs" }}
-        component={FtBtcPage}
-      />
-      <TabsTop.Screen
-        name="NFT2"
-        options={{ title: "NFTs" }}
-        component={NftBtcPage}
-      />
-      <TabsTop.Screen
-        name="MetaID2"
-        options={{ title: "PIN" }}
-        component={MetaIDPage}
-      />
+      <TabsTop.Screen name="FT2" options={{ title: 'FTs' }} component={FtBtcPage} />
+      <TabsTop.Screen name="NFT2" options={{ title: 'NFTs' }} component={NftBtcPage} />
+      <TabsTop.Screen name="MetaID2" options={{ title: 'PIN' }} component={MetaIDPage} />
     </TabsTop.Navigator>
   );
 }
@@ -1408,27 +1330,11 @@ function MyTabs03() {
       tabBar={(props) => <CustomTabBar {...props} />}
       style={{ flex: 1, marginBottom: 20, marginTop: 20 }}
     >
-      <TabsTop.Screen
-        name="Crypto3"
-        options={{ title: "Crypto" }}
-        component={AssetsPage}
-      />
+      <TabsTop.Screen name="Crypto3" options={{ title: 'Crypto' }} component={AssetsPage} />
 
-      <TabsTop.Screen
-        name="FT3"
-        options={{ title: "FTs" }}
-        component={FtMvcPage}
-      />
-      <TabsTop.Screen
-        name="NFT3"
-        options={{ title: "NFTs" }}
-        component={NftMvcPage}
-      />
-      <TabsTop.Screen
-        name="MetaID3"
-        options={{ title: "PIN" }}
-        component={MetaIDPage}
-      />
+      <TabsTop.Screen name="FT3" options={{ title: 'FTs' }} component={FtMvcPage} />
+      <TabsTop.Screen name="NFT3" options={{ title: 'NFTs' }} component={NftMvcPage} />
+      <TabsTop.Screen name="MetaID3" options={{ title: 'PIN' }} component={MetaIDPage} />
     </TabsTop.Navigator>
   );
 }

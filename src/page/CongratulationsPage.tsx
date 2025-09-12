@@ -46,14 +46,13 @@ export default function CongratulationsPage({ route, props }) {
           {type}
         </Text>
         <Text style={[metaStyles.defaultText, { marginTop: 20 }]}>
-        {t("w_success_notice")}
+        {/* {t("w_success_notice")} */}
         </Text>
 
         <View style={{ flex: 1 }} />
 
         <RoundSimButton
           title={t("w_start_metalet")}
-          textColor="#fff"
           event={() => {
             // navigate("Tabs");
             // navigate("SplashPage")

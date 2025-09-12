@@ -1,15 +1,7 @@
-import {
-  View,
-  Text,
-  Image,
-  TextInput,
-  ImageBackground,
-  Dimensions,
-  Platform,
-} from "react-native";
-import React, { useEffect } from "react";
-import { metaStyles, setShowPayCode } from "../constant/Constants";
-import { useData } from "../hooks/MyProvider";
+import { View, Text, Image, TextInput, ImageBackground, Dimensions, Platform } from 'react-native';
+import React, { use, useEffect } from 'react';
+import { metaStyles, setShowPayCode } from '../constant/Constants';
+import { useData } from '../hooks/MyProvider';
 import {
   AsyncStorageUtil,
   account_select_key,
@@ -18,20 +10,15 @@ import {
   wallet_mode_observer,
   wallet_password_key,
   wallets_key,
-} from "../utils/AsyncStorageUtil";
-import {
-  AddressType,
-  Chain,
-  CoinType,
-  Net,
-} from "@metalet/utxo-wallet-service";
+} from '../utils/AsyncStorageUtil';
+import { AddressType, Chain, CoinType, Net } from '@metalet/utxo-wallet-service';
 // import { BtcWallet, MvcWallet } from "@metalet/utxo-wallet-sdk";
-import { MetaletWalletManager } from "../wallet/MetaletWalletManager";
-import { TypeTest } from "../wallet/TypeTest";
-import MetaletWallet from "../wallet/MetaletWallet";
-import { WalletBean } from "../bean/WalletBean";
-import { Buffer } from "buffer";
-import { getCurrentBtcWallet, getCurrentMvcWallet } from "../wallet/wallet";
+import { MetaletWalletManager } from '../wallet/MetaletWalletManager';
+import { TypeTest } from '../wallet/TypeTest';
+import MetaletWallet from '../wallet/MetaletWallet';
+import { WalletBean } from '../bean/WalletBean';
+import { Buffer } from 'buffer';
+import { getCurrentBtcWallet, getCurrentMvcWallet } from '../wallet/wallet';
 import {
   getCurrentWalletAccount,
   getStorageCurrentWallet,
@@ -39,13 +26,15 @@ import {
   getWalletMode,
   getWalletNetwork,
   setWalletNetwork,
-} from "../utils/WalletUtils";
-import { goBack, navigate, reSets } from "../base/NavigationService";
-import useNetworkStore from "@/stores/useNetworkStore";
-import { BTC_NETWORK } from "./SettingsPage";
-import { UpdateData } from "@/api/type/Update";
-import { fetchCheckUpgrade } from "@/api/metaletservice";
-import Constants from "expo-constants";
+} from '../utils/WalletUtils';
+import { goBack, navigate, reSets } from '../base/NavigationService';
+import useNetworkStore from '@/stores/useNetworkStore';
+import { BTC_NETWORK } from './SettingsPage';
+import { UpdateData } from '@/api/type/Update';
+import { fetchCheckUpgrade } from '@/api/metaletservice';
+import Constants from 'expo-constants';
+import useUserStore from '@/stores/useUserStore';
+import { isRegisterMetaID, isUserLogin } from '@/chat/com/metaIDUtils';
 
 export default function SplashPage(props) {
   const { myWallet, updateMyWallet } = useData();
@@ -64,29 +53,29 @@ export default function SplashPage(props) {
   useEffect(() => {
     try {
       needRefresh = true;
-      console.log("initDataBase", "自主刷新" + needRefreshApp);
+      console.log('initDataBase', '自主刷新' + needRefreshApp);
       checkUpgrade();
       initDataBase();
       needRefresh = false;
     } catch (e) {
-      console.log("initDataBase error", e);
+      console.log('initDataBase error', e);
     }
   }, []);
 
   useEffect(() => {
     try {
-      if (needRefreshApp == "123") {
+      if (needRefreshApp == '123') {
         return;
       }
       setTimeout(() => {
         if (needRefresh) {
           checkUpgrade();
           initDataBase();
-          console.log("needRefreshApp111", needRefreshApp);
+          console.log('needRefreshApp111', needRefreshApp);
         }
       }, 1000);
     } catch (e) {
-      console.log("initDataBase error", e);
+      console.log('initDataBase error', e);
     }
   }, [needRefreshApp]);
 
@@ -105,7 +94,7 @@ export default function SplashPage(props) {
     // console.log("account", account);
 
     const password = await AsyncStorageUtil.getItem(wallet_password_key);
-    if (password && password == "199333") {
+    if (password && password == '199333') {
       setShowPayCode(0);
     }
 
@@ -151,27 +140,42 @@ export default function SplashPage(props) {
       // reSets()
       // navigate("Tabs",{destory:true});
       // console.log("initDataBase 重置页面", "initDataBase");
-      reSets("Tabs");
+      // const useInfo = useUserStore.getState().userInfo;
+
+      // if (useInfo == null || useInfo == undefined) {
+
+      // } else {
+
+      // }
+
+      const isLogin = await isUserLogin();
+      if (isLogin) {
+        console.log('myWallet 当前的选中钱包：');
+        reSets('Tabs');
+      } else {
+        console.log('myWallet111');
+        props.navigation.navigate('WelcomeWalletPage');
+      }
     } else {
-      props.navigation.navigate("WelcomeWalletPage");
+      props.navigation.navigate('WelcomeWalletPage');
     }
   }
 
   function goToHome() {
     setTimeout(() => {
       if (myWallet == null) {
-        props.navigation.navigate("WelcomeWalletPage");
+        props.navigation.navigate('WelcomeWalletPage');
       } else {
-        console.log("myWallet 当前的选中钱包：", myWallet);
-        props.navigation.navigate("Tabs");
+        console.log('myWallet 当前的选中钱包：', myWallet);
+        props.navigation.navigate('Tabs');
       }
     }, 200);
   }
 
   async function checkUpgrade() {
     // updateIsShowPay(1);
-    if (platformNow === "android") {
-      const check: UpdateData = await fetchCheckUpgrade("android");
+    if (platformNow === 'android') {
+      const check: UpdateData = await fetchCheckUpgrade('android');
       console.log(JSON.stringify(check));
       const showCode = check.data.aavc;
       updateIsShowPay(1);
@@ -182,18 +186,19 @@ export default function SplashPage(props) {
       // }
     } else {
       // iavc 比当前版本大 1 为下一次更新的版本号
-      const check: UpdateData = await fetchCheckUpgrade("ios");
+      const check: UpdateData = await fetchCheckUpgrade('ios');
       console.log(JSON.stringify(check));
       // const showCode = check.data.iavc;
       const showCode = check.data.iavc;
-      console.log("showCode", showCode);
+      console.log('showCode', showCode);
       if (parseFloat(buildNumber) >= showCode) {
         updateIsShowPay(0);
-        console.log("no GO");
+        console.log('no GO');
       } else {
         updateIsShowPay(1);
       }
     }
+    updateIsShowPay(0);
   }
 
   // async function checkUpgrade() {
@@ -226,14 +231,14 @@ export default function SplashPage(props) {
     <View
       style={{
         flex: 1,
-        backgroundColor: "#fff",
-        alignItems: "center",
-        justifyContent: "center",
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        justifyContent: 'center',
       }}
     >
       <Image
-        source={require("../../assets/splash.png")}
-        style={{ width: "100%", height: "100%" }}
+        source={require('../../assets/splash.png')}
+        style={{ width: '100%', height: '100%' }}
       />
       {/* <Text
         style={[{ marginTop: 10 }, { fontWeight: "bold" }, { fontSize: 22 }]}
