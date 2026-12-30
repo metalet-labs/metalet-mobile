@@ -79,7 +79,6 @@ export async function setCurrentStorageWallet(
 ) {
   const wallets = await getWalletBeans();
   const wallet = wallets.find((itemWallet) => {
-    console.log(itemWallet.mnemonic);
     if (itemWallet.id == walletBean.id) {
       return itemWallet;
     }
@@ -109,8 +108,6 @@ export async function getCurrentWalletSeed() {
 
 export async function isNoWalletPassword(): Promise<boolean> {
   const password = await storage.get(wallet_password_key);
-  // const password = await AsyncStorageUtil.getItem(wallet_password_key);
-  console.log("isNoWalletPassword", password);
 
   if (password == null) {
     return true;

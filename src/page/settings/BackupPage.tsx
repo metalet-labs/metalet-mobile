@@ -47,7 +47,6 @@ export default function BackupPage() {
           setIsShowBackUp(true);
           const wallets = await getWalletBeans();
           const wallet = wallets.find((itemWallet) => {
-            console.log(itemWallet.mnemonic);
             if (itemWallet.mnemonic == item.mnemonic) {
               return itemWallet;
             }

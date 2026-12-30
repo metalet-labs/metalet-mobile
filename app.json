@@ -2,6 +2,7 @@
   "expo": {
     "name": "IDChat",
     "slug": "idchat",
+    "scheme": "metalet",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,7 +20,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.meta.idchat",
       "infoPlist": {
-        "NSCameraUsageDescription": "Used to scan QR codes to quickly import wallet addresses and complete transfers.",
+        "NSCameraUsageDescription": "Scan QR codes for wallet addresses, transfers and signing requests.",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
@@ -54,7 +55,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Used to scan QR codes to quickly import wallet addresses and complete transfers."
+          "cameraPermission": "Scan QR codes for wallet addresses, transfers and signing requests."
         }
       ],
       [

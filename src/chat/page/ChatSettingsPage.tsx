@@ -231,6 +231,32 @@ export default function ChatSettingsPage(props: any) {
               style={{ width: '100%', height: 0.5, backgroundColor: 'rgba(191, 194, 204, 0.5)' }}
             />
             <TouchableWithoutFeedback
+              accessibilityRole="button"
+              onPress={() => navigate('ScanPage', { signOnly: true })}
+            >
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: 'white',
+                  paddingHorizontal: 15,
+                  paddingVertical: 12,
+                }}
+              >
+                <Image source={require('@image/scan_icon.png')} style={{ width: 20, height: 20 }} />
+                <Text style={{ marginLeft: 10, color: '#303133', fontSize: 16, flex: 1 }}>
+                  {t('sign_scan')}
+                </Text>
+                <Image
+                  source={require('@image/list_icon_ins.png')}
+                  style={{ width: 20, height: 20 }}
+                />
+              </View>
+            </TouchableWithoutFeedback>
+            <View
+              style={{ width: '100%', height: 0.5, backgroundColor: 'rgba(191, 194, 204, 0.5)' }}
+            />
+            <TouchableWithoutFeedback
               onPress={() => {
                 navigate('PeoEditInfoPage');
               }}

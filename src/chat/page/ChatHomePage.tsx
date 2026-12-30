@@ -1,4 +1,4 @@
-import { BaseWalletTools, initBaseChatWallet } from '../lib/BaseWalletTools';
+import { initBaseChatWallet } from '../lib/BaseWalletTools';
 import { init } from 'i18next';
 import useWalletStore from '@/stores/useWalletStore';
 import { useData } from '@/hooks/MyProvider';
@@ -102,17 +102,7 @@ export default function ChatHomePage() {
 
   //wallet
   async function initChatWallet() {
-    const baseWallet: BaseWalletTools = await initBaseChatWallet();
-    console.log('baseWallet', baseWallet.currentBtcWallet.getAddress());
-    console.log('baseWallet', baseWallet.currentMvcWallet.getAddress());
-    const privateKey = baseWallet.currentMvcWallet.getPrivateKey();
-    console.log('baseWallet privateKey：', privateKey);
-    const publicKey = baseWallet.currentMvcWallet.getPublicKey().toString('hex');
-    console.log('baseWallet publicKey:', publicKey);
-    baseWallet.currentMvcWallet.getPublicKey;
-
-    const mvcWallet = baseWallet.currentBtcWallet;
-    const currentBtcWallet = baseWallet.currentMvcWallet;
+    const { currentBtcWallet, currentMvcWallet: mvcWallet } = await initBaseChatWallet();
     metaletWallet.currentBtcWallet = currentBtcWallet;
     metaletWallet.currentMvcWallet = mvcWallet;
     updateMetaletWallet(metaletWallet);

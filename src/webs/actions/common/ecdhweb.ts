@@ -49,8 +49,6 @@ export async function process(
     .update(_sharedSecret)
     .digest();
 
-  console.log("sharedSecret", sharedSecret.toString("hex"));
-
   return {
     externalPubKey,
     sharedSecret: sharedSecret.toString("hex"),

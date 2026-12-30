@@ -94,7 +94,16 @@ export async function process({
       treeHash: options!.toSignInputs![i].treehash,
     });
     const v = options.toSignInputs[i];
-    psbt.signInput(v.index, keyPair, v.sighashTypes);
+    // The wallet SDK bundles its own Buffer. bitcoinjs-lib checks the local Buffer type.
+    psbt.signInput(
+      v.index,
+      {
+        publicKey: Buffer.from(keyPair.publicKey),
+        sign: (hash) => Buffer.from(keyPair.sign(hash)),
+        signSchnorr: (hash) => Buffer.from(keyPair.signSchnorr(hash)),
+      },
+      v.sighashTypes
+    );
   }
 
   if (options.autoFinalized) {
