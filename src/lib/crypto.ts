@@ -12,7 +12,8 @@ import { getDefaultMVCTRate } from "@/queries/transaction";
 
 function getMvcRootPath() {
   const wallet = getCurrentWallet(Chain.MVC);
-  return wallet.getPath().slice(0, wallet.getPath().length - 4);
+  // Strip /change/index even when the selected account index has multiple digits.
+  return wallet.getPath().split("/").slice(0, -2).join("/");
 }
 
 export function eciesEncrypt(
@@ -121,18 +122,14 @@ export const signTransaction = async (
 
   const tx = new mvc.Transaction(txHex);
 
-  let sighash = mvc.Transaction.Sighash.sighash(
+  // Keep the hash in the MVC SDK's own Buffer implementation on mobile.
+  const sig = mvc.Transaction.Sighash.sign(
     tx,
+    privateKey,
     sigtype,
     inputIndex,
     new mvc.Script(scriptHex),
     new BN(satoshis)
-  ).toString("hex");
-
-  let sig = mvc.crypto.ECDSA.sign(
-    Buffer.from(sighash, "hex"),
-    privateKey,
-    "little"
   );
 
   if (returnsTransaction) {

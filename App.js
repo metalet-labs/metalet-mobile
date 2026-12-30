@@ -2,8 +2,10 @@ import "./globals.js";
 import 'intl-pluralrules';
 import "./src/language/i18n"
 import { useEffect } from "react";
+import { Linking } from "react-native";
 import { UserProvider } from "./src/hooks/MyProvider";
 import AppNavigator from "./src/base/AppNavigator.jsx";
+import { handleExternalSignUri } from "./src/base/NavigationService";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Toast from 'react-native-toast-message';
 // import 'i18n';
@@ -19,6 +21,24 @@ const queryClient = new QueryClient({
 });
 
 export default function App() {
+  useEffect(() => {
+    let readInitialUrl = true;
+    const subscription = Linking.addEventListener('url', ({ url }) => {
+      if (handleExternalSignUri(url)) readInitialUrl = false;
+    });
+    Linking.getInitialURL()
+      .then((url) => {
+        if (readInitialUrl && url) handleExternalSignUri(url);
+      })
+      .catch(() => {
+        // A platform linking error must not block normal wallet startup.
+      });
+    return () => {
+      readInitialUrl = false;
+      subscription.remove();
+    };
+  }, []);
+
   return (
     <UserProvider>
       <QueryClientProvider client={queryClient}>

@@ -1,7 +1,7 @@
-import { View, Text } from "react-native";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { QRScanner, TitleBar } from "@/constant/Widget";
+import { QRScanner, ToastView } from "@/constant/Widget";
+import { useTranslation } from "react-i18next";
 import { ActionType, MetaletColdRr } from "@/bean/MetaletColdRr";
 import { AddressType } from "@metalet/utxo-wallet-service";
 import { getRandomID, getStorageWallets, isObserverWalletMode,  } from "@/utils/WalletUtils";
@@ -20,11 +20,18 @@ import {
 import { useData } from "@/hooks/MyProvider";
 import { navigate } from "@/base/NavigationService";
 
-export default function ScanPage() {
+export default function ScanPage({ route }) {
+  const { t } = useTranslation();
+  const signOnly = route.params?.signOnly === true;
   const { metaletWallet, updateMetaletWallet } = useData();
   const { needInitWallet, updateNeedInitWallet } = useData();
   const storage = createStorage();
   async function parseScan(data) {
+    // QRScanner has already consumed signing links. Never import cold wallets from this entry.
+    if (signOnly) {
+      ToastView({ type: "error", text: t("sign_scan_invalid") });
+      return;
+    }
     try {
       const result: MetaletColdRr = JSON.parse(data);
       if (result.name === ActionType.CONNECT) {
@@ -102,17 +109,7 @@ export default function ScanPage() {
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
-      <View style={{ flex: 1 }}>
-        <TitleBar />
-        <View style={{ flex: 1 }}>
-          <QRScanner
-            handleScan={(data) => {
-              parseScan(data);
-              console.log(data);
-            }}
-          />
-        </View>
-      </View>
+      <QRScanner title={signOnly ? t("sign_scan") : ""} handleScan={parseScan} />
     </SafeAreaView>
   );
 }

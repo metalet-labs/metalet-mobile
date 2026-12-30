@@ -4,7 +4,7 @@ import { NavigationContainerRef } from '@react-navigation/native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createRef } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { setTopLevelNavigator } from './NavigationService';
+import { setTopLevelNavigator, syncExternalSignNavigation } from './NavigationService';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import { metaStyles, showPayCode } from '../constant/Constants';
@@ -47,6 +47,7 @@ import SendBtcConfirmPage from '../page/home/SendBtcConfirmPage';
 import SendBtcSuccessPage from '../page/home/SendBtcSuccessPage';
 import SendSpaceSuccessPage from '../page/home/SendSpaceSuccessPage';
 import SetPasswordPage from '../page/safe/SetPasswordPage';
+import ExternalSignConfirmPage from '../page/safe/ExternalSignConfirmPage';
 import AssetsMvcFtDetailPage from '../page/home/AssetsMvcFtDetailPage';
 import SendMvcFtPage from '../page/home/SendMvcFtPage';
 import SendSuccessPage from '@/page/home/SendSuccessPage';
@@ -114,10 +115,9 @@ export default function AppNavigator() {
 
   return (
     <NavigationContainer
-      ref={(navigatorRef) => {
-        // Toast.setRef(navigatorRef)
-        setTopLevelNavigator(navigatorRef);
-      }}
+      ref={setTopLevelNavigator}
+      onReady={syncExternalSignNavigation}
+      onStateChange={syncExternalSignNavigation}
     >
       {/* initialRouteName="Index" */}
       {/* 这里放置你的StackNavigator、TabNavigator或其他导航组件 */}
@@ -162,6 +162,7 @@ const StackNavigator = () => (
     <Stack.Screen name="SendBtcSuccessPage" component={SendBtcSuccessPage} />
     <Stack.Screen name="SendSpaceSuccessPage" component={SendSpaceSuccessPage} />
     <Stack.Screen name="SetPasswordPage" component={SetPasswordPage} />
+    <Stack.Screen name="ExternalSignConfirmPage" component={ExternalSignConfirmPage} />
     <Stack.Screen name="AssetsMvcFtDetailPage" component={AssetsMvcFtDetailPage} />
     <Stack.Screen name="SendMvcFtPage" component={SendMvcFtPage} />
     <Stack.Screen name="SendSuccessPage" component={SendSuccessPage} />

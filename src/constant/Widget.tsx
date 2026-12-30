@@ -15,7 +15,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { metaStyles, normalColor, themeColor } from '../constant/Constants';
-import { goBack, navigate } from '../base/NavigationService';
+import { goBack, handleExternalSignUri, navigate } from '../base/NavigationService';
 
 import React, { useRef, useEffect, useState } from 'react';
 import EasyToast from 'react-native-easy-toast';
@@ -31,7 +31,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 // import { CameraView } from 'expo-camera/next';
 import Toast from 'react-native-toast-message';
 import { useTranslation } from 'react-i18next';
-import { Camera, CameraView } from 'expo-camera';
+import { Camera, CameraView, type BarcodeScanningResult } from 'expo-camera';
 
 const storage = createStorage();
 
@@ -680,7 +680,6 @@ export const VerifyModal = ({
                   const passwordLocal = await storage.get(wallet_password_key);
                   // await AsyncStorageUtil.getItem(wallet_password_key);
                   // const isPassword = await verifyPassword(value);
-                  console.log('输入的密码：', passwordLocal);
                   if (passwordLocal == undefined) {
                     navigate('SetPasswordPage', { type: 'change' });
                   }
@@ -762,117 +761,43 @@ export const MyQrCode = ({ qrData, size }) => {
 };
 
 // 13 扫一扫
-export const QRScanner = ({ handleScan }) => {
-  const [hasPermission, setHasPermission] = useState(null);
-  //扫描状态
+export const QRScanner = ({ handleScan, title = '' }) => {
+  const { t } = useTranslation();
+  const handlingScan = useRef(false);
+  const [hasPermission, setHasPermission] = useState<boolean | null>(null);
   const [scanned, setScanned] = useState(false);
 
-  const [showCamera, setShowCamera] = useState(false);
-
-  const [cameraRef, setCameraRef] = useState(null);
-
-  let satrtScan: boolean = false;
-
   useEffect(() => {
-    // 组件加载时请求摄像头权限
-    requestCameraPermission();
-
-    return () => {
-      releaseCamera(); // 组件卸载时释放相机资源
-    };
+    Camera.requestCameraPermissionsAsync()
+      .then(({ status }) => setHasPermission(status === 'granted'))
+      .catch(() => setHasPermission(false));
   }, []);
 
-  async function getHasPermission() {
-    const { status } = await Camera.requestCameraPermissionsAsync();
-    if (status === 'granted') {
-      return true;
-    } else {
-      return false;
-    }
-  }
-  // 请求摄像头权限
-  const requestCameraPermission = async () => {
-    // const { status } = await Camera.requestPermissionsAsync();
-    // const { status } = await Camera.requestCameraPermissionsAsync();
-    console.log('status');
-
-    // if(status === "granted"){
-    //   setHasPermission(true);
-    //   if(!showCamera&&satrtScan==false){
-    //     console.log("startScanning");
-    //     satrtScan=true
-    //     startScanning()
-    //   }
-    // }
-
-    const hasPer = await getHasPermission();
-    if (hasPer && satrtScan == false) {
-      console.log('开始');
-      setHasPermission(true);
-      satrtScan = true;
-      startScanning();
-    }
-    // setHasPermission(status === "granted");
-  };
-
-  const handleBarCodeScanned = ({ type, data }) => {
-    // setScanned(true);
-    // Alert.alert(`扫描结果`, `类型: ${type}\n数据: ${data}`);
-    console.log(type, data);
-    if (data != null) {
-      handleScan(data);
-      stopScanning();
-    }
-  };
-
-  const startScanning = async () => {
-    setShowCamera(true);
-    // if (!hasPermission) {
-    //   await requestCameraPermission();
-    // }else{
-    //   console.log('开始');
-
-    //   setShowCamera(true);
-    // }
-  };
-
-  const stopScanning = () => {
+  const handleBarCodeScanned = ({ data }: BarcodeScanningResult) => {
+    // CameraView may emit another frame before React unmounts it.
+    if (data == null || handlingScan.current) return;
+    handlingScan.current = true;
     setScanned(true);
-    setShowCamera(false);
-    if (cameraRef) {
-      // cameraRef.pausePreview(); // 暂停相机预览
-    }
+    if (!handleExternalSignUri(data)) handleScan(data);
   };
 
-  const releaseCamera = () => {
-    if (cameraRef) {
-      cameraRef.release(); // 释放相机资源
-    }
+  const startScanning = () => {
+    handlingScan.current = false;
+    setScanned(false);
   };
 
   return (
     <View style={{ flex: 1 }}>
-      <TitleBar />
-      {showCamera && hasPermission && (
-        // <Camera
-        //   style={{ flex: 1 }}
-        //   // type={CameraType.back}
-        //   ref={(ref) => setCameraRef(ref)}
-        //   // 扫描二维码时触发的回调函数
-        //   onBarCodeScanned={scanned ? undefined : handleBarCodeScanned}
-        //   barCodeScannerSettings={{
-        //     barCodeTypes: ['qr']
-        //   }}
-        // />
+      <TitleBar title={title} />
+      {hasPermission === false && (
+        <Text style={{ padding: 20, textAlign: 'center' }}>{t('sign_scan_camera')}</Text>
+      )}
+      {scanned && <Button title={t('sign_scan_again')} onPress={startScanning} />}
+      {hasPermission && !scanned && (
         <CameraView
           style={{ flex: 1 }}
-          // type={CameraType.back}
-          ref={(ref) => setCameraRef(ref)}
-          // 扫描二维码时触发的回调函数
-          onBarcodeScanned={scanned ? undefined : handleBarCodeScanned}
-          barcodeScannerSettings={{
-            barcodeTypes: ['qr'],
-          }}
+          onBarcodeScanned={handleBarCodeScanned}
+          barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
         />
       )}
     </View>
