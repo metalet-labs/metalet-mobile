@@ -151,7 +151,6 @@ export async function createMetaletWallet(mvcPath,walletMode:string): Promise<{
   walletBean: WalletBean;
 }> {
   const mnemonic = bip39.generateMnemonic(wordlist);
-  console.log(mnemonic);
 
   //wallet
   let walletName;

@@ -117,9 +117,6 @@ export async function getECDHData(
     // sharedKey = keyPair.derive(pubKeyObj.getPublic(true)).toString(16);
     const sharedKey = ec.keyFromPrivate(privateKey).derive(_externalPubKey.getPublic());
     sharedSecret = ec.hash().update(sharedKey.toArray()).digest('hex'); // 确保返回十六进制字符串
-    console.log('Shared Key (Raw):', sharedSecret);
-
-    // console.log(" pub: ",  keyPair.getPublic().encode("hex", false));
   } catch (error) {
     console.error('Error:', error);
   }

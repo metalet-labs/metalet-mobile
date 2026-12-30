@@ -135,7 +135,6 @@ export default function ImportWalletPage(props) {
 
     const seed = btcWallet.getSeed();
     const saveSeed = seed.toString("hex");
-    console.log("saveSeed", saveSeed);
     walletBean.seed = saveSeed;
 
     const mvcWallet = new MvcWallet({
